@@ -153,10 +153,17 @@
   function initFan() {
     var fan = $("#fan");
     if (!fan) return;
-    var thumbs = WORK.filter(function (w) { return w.type === "thumb"; });
-    if (thumbs.length < 3) return;
+    var all = WORK.filter(function (w) { return w.type === "thumb"; });
+    if (all.length < 4) return;
+    // Deal the thumbnails out so variants of the same video never sit next to each other.
+    var groups = {}, keys = [];
+    all.forEach(function (w) { if (!groups[w.title]) { groups[w.title] = []; keys.push(w.title); } groups[w.title].push(w); });
+    var thumbs = [];
+    while (thumbs.length < all.length) {
+      keys.forEach(function (k) { if (groups[k].length) thumbs.push(groups[k].shift()); });
+    }
     fan.innerHTML = thumbs.map(function (w) {
-      return '<img data-pos="back" src="' + esc(w.image) + '" alt="" decoding="async" draggable="false">';
+      return '<img data-pos="in" src="' + esc(w.image) + '" alt="" decoding="async" draggable="false">';
     }).join("");
     var imgs = $$("img", fan);
     var n = imgs.length;
@@ -164,13 +171,13 @@
     function place() {
       imgs.forEach(function (img, i) {
         var rel = (i - current + n) % n;
-        img.setAttribute("data-pos", rel === 0 ? "front" : rel === 1 ? "right" : rel === n - 1 ? "left" : "back");
+        img.setAttribute("data-pos", rel === 0 ? "front" : rel === 1 ? "right" : rel === n - 1 ? "left" : rel === n - 2 ? "out" : "in");
       });
     }
     place();
     if (reduced) return;
     var timer = null;
-    function start() { if (!timer) timer = setInterval(function () { current = (current + 1) % n; place(); }, 2600); }
+    function start() { if (!timer) timer = setInterval(function () { current = (current + 1) % n; place(); }, 3000); }
     function stop() { clearInterval(timer); timer = null; }
     var inView = !("IntersectionObserver" in window);
     function sync() { if (inView && !document.hidden) start(); else stop(); }
