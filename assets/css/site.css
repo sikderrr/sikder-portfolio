@@ -388,13 +388,23 @@ em {
 .facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .fact-ico { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 .fact-ico { justify-self: end; }
-.fact-ico:not(.fact-apps) { width: 56px; height: 46px; justify-content: center; }
+.fact-ico { width: 56px; height: 46px; justify-content: center; }
 .fact-map { width: 56px; height: auto; overflow: visible; }
 .fact-map path { fill: rgba(245, 199, 37, 0.12); stroke: var(--accent); stroke-width: 0.9; stroke-linejoin: round; }
 .fact-map circle { fill: var(--accent); stroke: none; }
 .fact-yt { width: 52px; height: 52px; stroke: none; }
 .fact-uni { width: 66px; height: 66px; max-width: none; margin: -10px -5px; }
-.fact-apps .app { width: 28px; height: 28px; font-size: 12px; }
+.fact-tools { align-items: start; }
+.fact-tools dt { padding-top: 20px; }
+.tools { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 4px; }
+.tool {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px;
+  border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  box-shadow: 0 0 22px -6px color-mix(in srgb, var(--c) 55%, transparent);
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+}
+.tool .app { width: 36px; height: 36px; border-radius: 9px; font-size: 15px; flex: none; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
 .facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .facts dd { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
 .facts dd span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
@@ -491,7 +501,10 @@ em {
   .section-head--split { align-items: flex-start; flex-direction: column; }
   .facts > div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; }
   .facts dt { grid-column: 1 / -1; }
-  .fact-apps { display: grid; grid-template-columns: repeat(2, 28px); }
+  .fact-tools dt { padding-top: 0; }
+  .tools { grid-column: 1 / -1; gap: 10px; padding-top: 8px; }
+  .tool { gap: 10px; padding: 8px 10px 8px 8px; font-size: 14px; }
+  .tool .app { width: 32px; height: 32px; font-size: 13px; }
   .all-grid { grid-template-columns: 1fr; }
   .slider-foot { flex-wrap: wrap; }
   .progress { flex-basis: 100%; max-width: none; }
