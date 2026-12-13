@@ -176,6 +176,7 @@
       return '<img data-pos="in" src="' + esc(w.image) + '" alt="" decoding="async" draggable="false">';
     }).join("");
     var imgs = $$("img", fan);
+    imgs.forEach(function (img) { if (img.decode) img.decode().catch(function () {}); });
     var n = imgs.length;
     var current = 0;
     var HOLD = 3200;
@@ -644,6 +645,9 @@
       once: true,
       onEnter: function (els) {
         gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, overwrite: true });
+        els.forEach(function (el, i) {
+          setTimeout(function () { el.classList.add("is-in"); }, i * 90);
+        });
       }
     });
 
@@ -653,6 +657,20 @@
         yPercent: -13, ease: "none",
         scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true }
       });
+    });
+
+    // Photos settle into place as they arrive: slightly zoomed in, easing back to rest.
+    $$(".about-photo img, .service-media:not(.service-media--fan) > img").forEach(function (img) {
+      gsap.fromTo(img, { scale: 1.14 }, {
+        scale: 1, duration: 1.9, ease: "expo.out",
+        scrollTrigger: { trigger: img.parentElement, start: "top 90%", once: true }
+      });
+    });
+
+    // Hero text eases back and dims as the page scrolls past it.
+    gsap.to(".hero > .container", {
+      y: 48, opacity: 0.18, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
     });
 
     // Marquee drifts slightly with scroll for depth

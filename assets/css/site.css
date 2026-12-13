@@ -142,9 +142,10 @@ em {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   height: 54px; padding: 0 26px; border-radius: 999px;
   font-size: 15px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
-  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.25s var(--ease);
   will-change: transform;
 }
+.btn:active { transform: scale(0.97); }
 .btn svg { font-size: 18px; transition: transform 0.45s var(--ease); }
 .btn:hover svg { transform: translateX(4px); }
 .btn--solid { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
@@ -386,6 +387,13 @@ em {
 .about-text { font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.55; color: #cfcdc7; max-width: 52ch; }
 .facts { display: grid; border-top: 1px solid var(--line); }
 .facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+/* Divider lines draw in from the left as each row arrives. */
+.js:not(.reduced) .facts > div { position: relative; border-bottom-color: transparent; }
+.js:not(.reduced) .facts > div::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line);
+  transform: scaleX(0); transform-origin: left; transition: transform 1.5s var(--ease);
+}
+.js:not(.reduced) .facts > div.is-in::after { transform: scaleX(1); }
 .fact-ico { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
 .fact-ico { justify-self: end; }
 .fact-ico { width: 56px; height: 46px; justify-content: center; }
