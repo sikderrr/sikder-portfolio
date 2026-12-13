@@ -47,6 +47,16 @@
       url: "https://www.youtube.com/watch?v=wc0twYCiIvw"
     },
     {
+      type: "video",
+      title: "Why Nobody Talks About the Closest Black Hole to Us",
+      sub: "Documentary · Space science",
+      desc: "A space documentary about the closest known black hole to Earth and why it gets so little attention.",
+      role: "Video editing",
+      tools: "Premiere Pro, After Effects",
+      image: "assets/thumbnails/closest-black-hole.jpg",
+      url: "https://www.youtube.com/watch?v=qT1RwhQDpsU"
+    },
+    {
       type: "thumb",
       title: "Humanity's Farthest Journey",
       sub: "Voyager 1 · Variant A",
