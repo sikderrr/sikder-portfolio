@@ -99,7 +99,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(245, 199, 37, 0.14); flex: none; }
+.eyebrow--code { color: var(--accent); font-weight: 700; letter-spacing: 0.16em; }
+& height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(245, 199, 37, 0.14); flex: none; }
 .dot--green { background: var(--green); box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.16); }
 
 .display {
@@ -386,11 +387,13 @@ em {
 .facts { display: grid; border-top: 1px solid var(--line); }
 .facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .fact-ico { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
-.fact-map { width: 72px; height: auto; overflow: visible; }
+.fact-ico { justify-self: end; }
+.fact-ico:not(.fact-apps) { width: 56px; height: 44px; justify-content: center; }
+.fact-map { width: 56px; height: auto; overflow: visible; }
 .fact-map path { fill: rgba(245, 199, 37, 0.12); stroke: var(--accent); stroke-width: 0.9; stroke-linejoin: round; }
 .fact-map circle { fill: var(--accent); stroke: none; }
-.fact-yt { width: 44px; height: 44px; stroke: none; }
-.fact-uni { width: 48px; height: 48px; }
+.fact-yt { width: 52px; height: 52px; stroke: none; }
+.fact-uni { width: 46px; height: 46px; }
 .fact-apps .app { width: 28px; height: 28px; font-size: 12px; }
 .facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .facts dd { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
