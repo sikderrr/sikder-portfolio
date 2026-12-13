@@ -221,9 +221,17 @@
       newRight.animate([kf(POSE.enter), kf(POSE.right)], { duration: DUR, easing: EASE, delay: DUR * 0.15, fill: "backwards" });
     }
 
-    var timer = null;
-    function start() { if (!timer) timer = setInterval(step, HOLD); }
-    function stop() { clearInterval(timer); timer = null; }
+    // The first change comes shortly after the stack is seen, then one every HOLD.
+    var timer = null, kick = null;
+    function start() {
+      if (timer || kick) return;
+      kick = setTimeout(function () {
+        kick = null;
+        step();
+        timer = setInterval(step, HOLD);
+      }, 700);
+    }
+    function stop() { clearTimeout(kick); kick = null; clearInterval(timer); timer = null; }
     var inView = !("IntersectionObserver" in window);
     function sync() { if (inView && !document.hidden) start(); else stop(); }
     if (!inView) {
