@@ -263,6 +263,9 @@ em {
   transition: border-color 0.5s var(--ease);
 }
 .service:hover { border-color: var(--line-2); }
+.service:has(.service-link) { cursor: pointer; }
+.service-link:focus-visible { outline: none; }
+.service:has(.service-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .service-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); }
 .service-media:not(.service-media--fan) > img { width: 100%; height: 100%; object-fit: cover; }
 .service-media--fan {

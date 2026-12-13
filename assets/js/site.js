@@ -359,6 +359,13 @@
     tabs.forEach(function (t) {
       t.addEventListener("click", function () { setFilter(t.getAttribute("data-filter")); });
     });
+    // Services cards jump to the Work section with the matching tab selected.
+    $$("[data-work]").forEach(function (a) {
+      a.addEventListener("click", function () { setFilter(a.getAttribute("data-work")); });
+      // The whole card is clickable, not only its title.
+      var card = a.closest(".service");
+      if (card) card.addEventListener("click", function (e) { if (!e.target.closest("a")) a.click(); });
+    });
     track.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", function () { updateProgress(); movePill(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
