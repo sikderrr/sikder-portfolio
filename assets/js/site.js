@@ -373,6 +373,24 @@
     prevBtn.addEventListener("click", function () { track.scrollBy({ left: -stepSize(), behavior: reduced ? "auto" : "smooth" }); });
     nextBtn.addEventListener("click", function () { track.scrollBy({ left: stepSize(), behavior: reduced ? "auto" : "smooth" }); });
 
+    // Mouse wheel over the cards slides them sideways, one card per notch.
+    // At the first or last card the wheel is released, so the page carries on scrolling.
+    var wheelLock = 0;
+    track.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var max = track.scrollWidth - track.clientWidth;
+      var dir = e.deltaY > 0 ? 1 : -1;
+      var now = Date.now();
+      var busy = now < wheelLock;
+      var atEnd = dir > 0 ? track.scrollLeft >= max - 2 : track.scrollLeft <= 2;
+      if (max <= 2 || (atEnd && !busy)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (busy) return;
+      wheelLock = now + 420;
+      track.scrollBy({ left: dir * stepSize(), behavior: reduced ? "auto" : "smooth" });
+    }, { passive: false });
+
     viewToggle.addEventListener("click", openAll);
     if (all) {
       $("#all-close").addEventListener("click", closeAll);
