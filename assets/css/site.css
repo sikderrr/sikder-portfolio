@@ -417,17 +417,10 @@ em {
 .tool:nth-child(2), .tool:nth-child(2)::before { animation-delay: -2.8s; }
 .tool:nth-child(3), .tool:nth-child(3)::before { animation-delay: -5.6s; }
 .tool:nth-child(4), .tool:nth-child(4)::before { animation-delay: -8.4s; }
-/* Hover: the card lifts, its border and glow take the app's colour, the logo tile grows a touch. */
-.tool { transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), background-color 0.45s var(--ease), box-shadow 0.45s var(--ease); }
-.tool .app { transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+/* Hover: only the border brightens to the app's colour. */
+.tool { transition: border-color 0.4s var(--ease); }
 @media (hover: hover) {
-  .tool:hover {
-    animation: none; transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--c) 70%, transparent);
-    background: color-mix(in srgb, var(--c) 9%, rgba(255, 255, 255, 0.03));
-    box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--c) 75%, transparent);
-  }
-  .tool:hover .app { transform: scale(1.08); box-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); }
+  .tool:hover { border-color: color-mix(in srgb, var(--c) 65%, transparent); }
 }
 @keyframes tool-orbit { to { --tool-angle: 360deg; } }
 @keyframes tool-breathe {
