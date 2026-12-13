@@ -249,9 +249,8 @@
   var filter = "video";
   var list = [];
 
-  function renderTrack() {
-    list = WORK.filter(function (w) { return w.type === filter; });
-    track.innerHTML = list.map(function (w, i) {
+  function cardsHTML() {
+    return list.map(function (w, i) {
       var isVideo = w.type === "video";
       return (
         '<li><button class="card" type="button" data-i="' + i + '">' +
@@ -267,8 +266,41 @@
         "</button></li>"
       );
     }).join("");
+  }
+
+  function renderTrack() {
+    list = WORK.filter(function (w) { return w.type === filter; });
+    track.innerHTML = cardsHTML();
     track.scrollLeft = 0;
     updateProgress();
+  }
+
+  // "View all": the full list in its own scrolling panel, so the page itself never gets longer.
+  var all = $("#all"), allGrid = $("#all-grid");
+
+  function openAll() {
+    if (!all || typeof all.showModal !== "function") return;
+    $("#all-title").textContent = filter === "video" ? "All video edits" : "All thumbnails";
+    $("#all-count").textContent = pad(list.length);
+    allGrid.innerHTML = cardsHTML();
+    all.showModal();
+    $("#all-scroll").scrollTop = 0;
+    if (lenis) lenis.stop();
+    if (!motion) return;
+    gsap.killTweensOf(all);
+    gsap.fromTo(all, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
+    gsap.fromTo($$("li", allGrid), { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.04, delay: 0.05 });
+  }
+
+  function closeAll() {
+    if (!all || !all.open) return;
+    var done = function () {
+      all.close();
+      if (motion) gsap.set(all, { clearProps: "opacity" });
+      if (lenis) lenis.start();
+    };
+    if (motion) gsap.to(all, { opacity: 0, duration: 0.3, ease: "power2.in", onComplete: done });
+    else done();
   }
 
   function updateProgress() {
@@ -334,22 +366,20 @@
     prevBtn.addEventListener("click", function () { track.scrollBy({ left: -stepSize(), behavior: reduced ? "auto" : "smooth" }); });
     nextBtn.addEventListener("click", function () { track.scrollBy({ left: stepSize(), behavior: reduced ? "auto" : "smooth" }); });
 
-    viewToggle.addEventListener("click", function () {
-      var grid = slider.classList.toggle("is-grid");
-      viewToggle.setAttribute("aria-pressed", grid ? "true" : "false");
-      viewToggle.textContent = grid ? "Back to slider" : "View all";
-      track.scrollLeft = 0;
-      if (motion) {
-        gsap.fromTo($$("li", track), { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.05 });
-        ScrollTrigger.refresh();
-      }
-      updateProgress();
-    });
+    viewToggle.addEventListener("click", openAll);
+    if (all) {
+      $("#all-close").addEventListener("click", closeAll);
+      all.addEventListener("cancel", function (e) { e.preventDefault(); closeAll(); });
+      allGrid.addEventListener("click", function (e) {
+        var card = e.target.closest(".card");
+        if (card) openLightbox(parseInt(card.getAttribute("data-i"), 10), $(".card-media", card));
+      });
+    }
 
     // Mouse drag-to-scroll (touch uses native scrolling).
     var down = false, moved = false, startX = 0, startLeft = 0;
     track.addEventListener("pointerdown", function (e) {
-      if (e.pointerType !== "mouse" || e.button !== 0 || slider.classList.contains("is-grid")) return;
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
       down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
     });
     window.addEventListener("pointermove", function (e) {
@@ -443,7 +473,7 @@
       lbFrame.innerHTML = "";
       lb.close();
       if (motion) gsap.set(lb, { clearProps: "opacity" });
-      if (lenis) lenis.start();
+      if (lenis && !(all && all.open)) lenis.start();
     };
     if (motion) gsap.to(lb, { opacity: 0, duration: 0.3, ease: "power2.in", onComplete: done });
     else done();

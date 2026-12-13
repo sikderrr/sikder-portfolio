@@ -157,7 +157,7 @@
         <div class="slider-foot" data-reveal>
           <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
           <div class="slider-actions">
-            <button class="view-toggle" id="view-toggle" type="button" aria-pressed="false">View all</button>
+            <button class="view-toggle" id="view-toggle" type="button" aria-haspopup="dialog">View all</button>
             <div class="arrows">
               <button class="arrow" id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
               <button class="arrow" id="next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -236,6 +236,17 @@
       <p class="credit">Assam map adapted from <a href="https://commons.wikimedia.org/wiki/File:Map_of_Assam_outline.svg" target="_blank" rel="noopener noreferrer">“Map of Assam outline”</a> by SlowPhoton, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</p>
     </div>
   </footer>
+
+  <!-- View all -->
+  <dialog class="lightbox all" id="all" aria-labelledby="all-title">
+    <button class="lb-close" id="all-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lb-scroll" id="all-scroll" data-lenis-prevent>
+      <div class="container all-inner">
+        <h2 class="all-title"><span id="all-title">All work</span><span class="all-count" id="all-count"></span></h2>
+        <ul class="all-grid" id="all-grid"></ul>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Lightbox -->
   <dialog class="lightbox" id="lightbox" aria-label="Project details">

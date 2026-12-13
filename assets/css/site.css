@@ -348,13 +348,12 @@ em {
 .card-sub { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
 .card-num { font-family: var(--mono); font-size: 12px; color: var(--dim); padding-top: 6px; white-space: nowrap; }
 
-/* Grid view */
-.slider.is-grid .track {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: clamp(28px, 3vw, 48px);
-  overflow: visible; scroll-snap-type: none; cursor: default;
-}
-.slider.is-grid .track > li { width: auto; }
-.slider.is-grid ~ .container .progress, .slider.is-grid ~ .container .arrows { visibility: hidden; }
+/* View all panel */
+.all { background: rgba(8, 8, 9, 0.96); }
+.all-inner { padding-block: clamp(84px, 11vh, 120px) clamp(40px, 7vh, 80px); }
+.all-title { display: flex; align-items: baseline; gap: 14px; font-size: clamp(1.9rem, 4vw, 3.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: clamp(28px, 4vw, 52px); }
+.all-count { font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--dim); }
+.all-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 28px); }
 
 .slider-foot { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: clamp(28px, 3.4vw, 48px); }
 .progress { position: relative; flex: 1; max-width: 360px; height: 2px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
@@ -470,7 +469,7 @@ em {
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .slider.is-grid .track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   :root { --header-h: 68px; }
@@ -490,7 +489,7 @@ em {
   .facts > div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; }
   .facts dt { grid-column: 1 / -1; }
   .fact-apps { display: grid; grid-template-columns: repeat(2, 28px); }
-  .slider.is-grid .track { grid-template-columns: 1fr; }
+  .all-grid { grid-template-columns: 1fr; }
   .slider-foot { flex-wrap: wrap; }
   .progress { flex-basis: 100%; max-width: none; }
   .slider-actions { width: 100%; justify-content: space-between; margin-left: 0; }
