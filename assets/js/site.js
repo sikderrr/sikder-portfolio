@@ -168,6 +168,19 @@
     var imgs = $$("img", fan);
     var n = imgs.length;
     var current = 0;
+    // Resting poses. These must match the [data-pos] rules in site.css.
+    var POSE = {
+      front: "translate(0%, -4%) rotate(0deg) scale(1)",
+      right: "translate(34%, 6%) rotate(9deg) scale(1)",
+      left: "translate(-34%, 6%) rotate(-9deg) scale(1)",
+      enter: "translate(72%, 12%) rotate(16deg) scale(0.9)",
+      exit: "translate(-72%, 12%) rotate(-16deg) scale(0.9)",
+      swing: "translate(-104%, 2%) rotate(-13deg) scale(0.96)"
+    };
+    var DUR = 1500;
+    var EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+    var HALF = "cubic-bezier(0.45, 0, 0.55, 1)";
+    function at(i) { return imgs[((i % n) + n) % n]; }
     function place() {
       imgs.forEach(function (img, i) {
         var rel = (i - current + n) % n;
@@ -175,9 +188,29 @@
       });
     }
     place();
-    if (reduced) return;
+    if (reduced || !imgs[0].animate) return;
+
+    // One step of the shuffle. The right card comes forward while the front card swings clear
+    // to the left and tucks in underneath; they swap depth at the halfway point, when they
+    // no longer overlap, so nothing ever pops over anything else.
+    function step() {
+      current = (current + 1) % n;
+      var newFront = at(current), oldFront = at(current - 1), oldLeft = at(current - 2), newRight = at(current + 1);
+      place();
+      // Old front card stays on top for the first half, then drops to the bottom of the stack.
+      oldFront.animate([{ zIndex: 4 }, { zIndex: 4, offset: 0.5 }, { zIndex: 1, offset: 0.5 }, { zIndex: 1 }], { duration: DUR });
+      newFront.animate([{ transform: POSE.right }, { transform: POSE.front }], { duration: DUR, easing: EASE });
+      oldFront.animate([
+        { transform: POSE.front, easing: HALF },
+        { transform: POSE.swing, offset: 0.5, easing: HALF },
+        { transform: POSE.left }
+      ], { duration: DUR });
+      oldLeft.animate([{ transform: POSE.left, opacity: 1 }, { transform: POSE.exit, opacity: 0 }], { duration: DUR * 0.7, easing: EASE });
+      newRight.animate([{ transform: POSE.enter, opacity: 0 }, { transform: POSE.right, opacity: 1 }], { duration: DUR, easing: EASE });
+    }
+
     var timer = null;
-    function start() { if (!timer) timer = setInterval(function () { current = (current + 1) % n; place(); }, 3000); }
+    function start() { if (!timer) timer = setInterval(step, 3400); }
     function stop() { clearInterval(timer); timer = null; }
     var inView = !("IntersectionObserver" in window);
     function sync() { if (inView && !document.hidden) start(); else stop(); }

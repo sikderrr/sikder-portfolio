@@ -274,19 +274,15 @@ em {
 .service-media--fan img {
   grid-area: 1 / 1; width: 58%; border-radius: 10px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  /* z-index flips part-way through the move so cards pass each other cleanly */
-  transition: transform 1.2s var(--ease-io), opacity 0.6s ease, z-index 0s linear 0.45s;
   will-change: transform, opacity;
+  backface-visibility: hidden;
 }
-/* One direction only: cards wait off to the right, step right -> front -> left, then leave to the left. */
-.service-media--fan img[data-pos="in"] { z-index: 1; opacity: 0; transform: translate(72%, 12%) rotate(16deg) scale(0.9); }
+/* Resting poses; the moves between them are animated in site.js (initFan). */
+.service-media--fan img[data-pos="in"] { z-index: 0; opacity: 0; transform: translate(72%, 12%) rotate(16deg) scale(0.9); }
 .service-media--fan img[data-pos="right"] { z-index: 2; transform: translate(34%, 6%) rotate(9deg); }
-.service-media--fan img[data-pos="front"] { z-index: 3; transform: translateY(-4%); }
-.service-media--fan img[data-pos="left"] { z-index: 2; transform: translate(-34%, 6%) rotate(-9deg); }
-.service-media--fan img[data-pos="out"] { z-index: 1; opacity: 0; transform: translate(-72%, 12%) rotate(-16deg) scale(0.9); }
-.service:hover .service-media--fan img[data-pos="left"] { transform: translate(-44%, 4%) rotate(-13deg); }
-.service:hover .service-media--fan img[data-pos="right"] { transform: translate(44%, 4%) rotate(13deg); }
-.service:hover .service-media--fan img[data-pos="front"] { transform: translateY(-8%) scale(1.04); }
+.service-media--fan img[data-pos="front"] { z-index: 3; transform: translate(0%, -4%); }
+.service-media--fan img[data-pos="left"] { z-index: 1; transform: translate(-34%, 6%) rotate(-9deg); }
+.service-media--fan img[data-pos="out"] { z-index: 0; opacity: 0; transform: translate(-72%, 12%) rotate(-16deg) scale(0.9); }
 .service-body { position: relative; padding: clamp(22px, 2.6vw, 40px); display: grid; gap: 16px; }
 .service-num { font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: 0.08em; }
 .service h3 { font-size: clamp(1.7rem, 2.8vw, 2.6rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
