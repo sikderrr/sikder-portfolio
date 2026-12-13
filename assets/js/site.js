@@ -7,7 +7,6 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var gsap = window.gsap;
   var ScrollTrigger = window.ScrollTrigger;
   var motion = !!gsap && !!ScrollTrigger && !reduced;
@@ -167,7 +166,7 @@
     track.innerHTML = list.map(function (w, i) {
       var isVideo = w.type === "video";
       return (
-        '<li><button class="card" type="button" data-i="' + i + '" data-cursor="' + (isVideo ? "Play" : "View") + '">' +
+        '<li><button class="card" type="button" data-i="' + i + '">' +
           '<span class="card-media">' +
             '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy" decoding="async" draggable="false">' +
             '<span class="card-badge">' + (isVideo ? "Video edit" : "Thumbnail") + "</span>" +
@@ -336,7 +335,6 @@
     lb.showModal();
     $("#lb-scroll").scrollTop = 0;
     if (lenis) lenis.stop();
-    hideCursor();
     if (!motion) return;
     gsap.killTweensOf([lb, lbMedia, lbInfo]);
     gsap.fromTo(lb, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
@@ -459,42 +457,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Cursor label + magnetic buttons (desktop only)
-     ------------------------------------------------------------------------ */
-  var cursor = $("#cursor");
-  function hideCursor() { if (cursor) cursor.classList.remove("is-on"); }
-
-  function initPointerEffects() {
-    if (!motion || !finePointer) return;
-    root.classList.add("has-cursor");
-    var label = $("span", cursor);
-    var xTo = gsap.quickTo(cursor, "x", { duration: 0.45, ease: "power3" });
-    var yTo = gsap.quickTo(cursor, "y", { duration: 0.45, ease: "power3" });
-    window.addEventListener("mousemove", function (e) { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
-    track.addEventListener("mouseover", function (e) {
-      var card = e.target.closest(".card");
-      if (!card) return;
-      label.textContent = card.getAttribute("data-cursor") || "View";
-      cursor.classList.add("is-on");
-    });
-    track.addEventListener("mouseout", function (e) {
-      var card = e.target.closest(".card");
-      if (card && !card.contains(e.relatedTarget)) hideCursor();
-    });
-    track.addEventListener("pointerdown", hideCursor);
-
-    $$("[data-magnetic]").forEach(function (el) {
-      el.addEventListener("mousemove", function (e) {
-        var r = el.getBoundingClientRect();
-        gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.28, y: (e.clientY - r.top - r.height / 2) * 0.4, duration: 0.5, ease: "power3.out" });
-      });
-      el.addEventListener("mouseleave", function () {
-        gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" });
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      Scroll motion
      ------------------------------------------------------------------------ */
   function initMotion() {
@@ -588,7 +550,6 @@
     initLightbox();
     initMotion();
     initHeader();
-    initPointerEffects();
     initCopy();
     if (!motion) root.classList.remove("js");
     window.__siteReady = true;

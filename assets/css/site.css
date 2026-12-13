@@ -16,7 +16,6 @@
   --green: #4ade80;
 
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Instrument Serif", "Times New Roman", serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --max: 1320px;
@@ -119,17 +118,16 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .title--sm { font-size: clamp(1.9rem, 4vw, 3.4rem); }
 em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-style: normal;
+  font-weight: inherit;
   color: var(--accent);
-  padding-right: 0.06em;
+  text-shadow: 0 0 0.32em rgba(245, 199, 37, 0.38), 0 0 0.9em rgba(245, 199, 37, 0.18);
 }
 .lead { font-size: clamp(1.02rem, 1.35vw, 1.25rem); line-height: 1.55; color: var(--muted); max-width: 34ch; }
 
 /* Line-by-line reveal wrappers */
-.line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+/* clip-path (not overflow) hides only what is below the line, so the accent glow isn't cut off */
+.line { display: block; clip-path: inset(-0.6em -2em 0 -2em); padding-bottom: 0.22em; margin-bottom: -0.22em; }
 .line > span { display: block; will-change: transform; }
 
 /* Hidden-until-animated states. Only applied when scripts are running. */
@@ -454,23 +452,6 @@ em {
   transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.6s var(--ease);
 }
 .lb-close:hover { background: var(--text); color: var(--bg); transform: rotate(90deg); }
-
-/* --------------------------------------------------------------------------
-   Cursor label (desktop, fine pointer only)
-   -------------------------------------------------------------------------- */
-.cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; display: none; }
-.cursor span {
-  display: grid; place-items: center; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
-  background: var(--accent); color: var(--accent-ink);
-  font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
-  transform: scale(0); transition: transform 0.5s var(--ease);
-}
-.cursor.is-on span { transform: scale(1); }
-@media (hover: hover) and (pointer: fine) {
-  .has-cursor .cursor { display: block; }
-  .has-cursor .card { cursor: none; }
-  .has-cursor .card-play { opacity: 0; }
-}
 
 /* --------------------------------------------------------------------------
    Responsive
