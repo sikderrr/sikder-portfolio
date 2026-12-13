@@ -164,10 +164,8 @@
     }
     fan.innerHTML = thumbs.map(function (w) {
       return '<img data-pos="in" src="' + esc(w.image) + '" alt="" decoding="async" draggable="false">';
-    }).join("") + '<div class="fan-meta" aria-hidden="true"><span></span><i><b></b></i><span>' + pad(thumbs.length) + "</span></div>";
+    }).join("");
     var imgs = $$("img", fan);
-    var count = $(".fan-meta span", fan);
-    var bar = $(".fan-meta b", fan);
     var n = imgs.length;
     var current = 0;
     var HOLD = 3600;
@@ -194,10 +192,6 @@
         var rel = (i - current + n) % n;
         img.setAttribute("data-pos", rel === 0 ? "front" : rel === 1 ? "right" : rel === n - 1 ? "left" : rel === n - 2 ? "out" : "in");
       });
-      count.textContent = pad(current + 1);
-    }
-    function runBar() {
-      if (bar.animate) bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: HOLD, easing: "linear" });
     }
     place();
     if (reduced || !imgs[0].animate) return;
@@ -209,7 +203,6 @@
       current = (current + 1) % n;
       var newFront = at(current), oldFront = at(current - 1), oldLeft = at(current - 2), newRight = at(current + 1);
       place();
-      runBar();
       oldFront.animate([{ zIndex: 4 }, { zIndex: 4, offset: 0.5 }, { zIndex: 1, offset: 0.5 }, { zIndex: 1 }], { duration: DUR });
       newFront.animate([kf(POSE.right), kf(POSE.front)], { duration: DUR, easing: EASE });
       oldFront.animate([kf(POSE.front, { easing: HALF }), kf(POSE.swing, { offset: 0.5, easing: HALF }), kf(POSE.left)], { duration: DUR });
@@ -218,7 +211,7 @@
     }
 
     var timer = null;
-    function start() { if (!timer) { runBar(); timer = setInterval(step, HOLD); } }
+    function start() { if (!timer) timer = setInterval(step, HOLD); }
     function stop() { clearInterval(timer); timer = null; }
     var inView = !("IntersectionObserver" in window);
     function sync() { if (inView && !document.hidden) start(); else stop(); }
