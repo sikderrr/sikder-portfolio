@@ -121,7 +121,6 @@ em {
   font-style: normal;
   font-weight: inherit;
   color: var(--accent);
-  text-shadow: 0 0 0.32em rgba(245, 199, 37, 0.38), 0 0 0.9em rgba(245, 199, 37, 0.18);
 }
 .lead { font-size: clamp(1.02rem, 1.35vw, 1.25rem); line-height: 1.55; color: var(--muted); max-width: 34ch; }
 
