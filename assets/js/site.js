@@ -148,6 +148,43 @@
   }
 
   /* ------------------------------------------------------------------------
+     Thumbnail fan (Services card) — cycles through every thumbnail
+     ------------------------------------------------------------------------ */
+  function initFan() {
+    var fan = $("#fan");
+    if (!fan) return;
+    var thumbs = WORK.filter(function (w) { return w.type === "thumb"; });
+    if (thumbs.length < 3) return;
+    fan.innerHTML = thumbs.map(function (w) {
+      return '<img data-pos="back" src="' + esc(w.image) + '" alt="" decoding="async" draggable="false">';
+    }).join("");
+    var imgs = $$("img", fan);
+    var n = imgs.length;
+    var current = 0;
+    function place() {
+      imgs.forEach(function (img, i) {
+        var rel = (i - current + n) % n;
+        img.setAttribute("data-pos", rel === 0 ? "front" : rel === 1 ? "right" : rel === n - 1 ? "left" : "back");
+      });
+    }
+    place();
+    if (reduced) return;
+    var timer = null;
+    function start() { if (!timer) timer = setInterval(function () { current = (current + 1) % n; place(); }, 2600); }
+    function stop() { clearInterval(timer); timer = null; }
+    var inView = !("IntersectionObserver" in window);
+    function sync() { if (inView && !document.hidden) start(); else stop(); }
+    if (!inView) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[entries.length - 1].isIntersecting;
+        sync();
+      }, { threshold: 0.2 }).observe(fan);
+    }
+    document.addEventListener("visibilitychange", sync);
+    sync();
+  }
+
+  /* ------------------------------------------------------------------------
      Work slider
      ------------------------------------------------------------------------ */
   var slider = $("#slider");
@@ -546,6 +583,7 @@
      ------------------------------------------------------------------------ */
   function boot() {
     buildMarquee();
+    initFan();
     initSlider();
     initLightbox();
     initMotion();
