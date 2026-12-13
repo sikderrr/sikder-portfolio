@@ -311,7 +311,7 @@
     lbFrame.innerHTML = "";
     lbImg.src = w.image;
     lbImg.alt = w.title;
-    $("#lb-cat").textContent = (w.type === "video" ? "Video edit" : "Thumbnail") + " — " + w.sub;
+    $("#lb-cat").textContent = w.type === "video" ? "Video edit" : "Thumbnail";
     $("#lb-title").textContent = w.title;
     $("#lb-desc").textContent = w.desc;
     $("#lb-role").textContent = w.role;
