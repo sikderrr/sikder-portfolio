@@ -387,8 +387,15 @@ em {
 .about-body { display: grid; gap: clamp(22px, 2.6vw, 36px); padding-top: clamp(0px, 2vw, 28px); }
 .about-text { font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.55; color: #cfcdc7; max-width: 52ch; }
 .facts { display: grid; border-top: 1px solid var(--line); }
-.facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); padding-top: 4px; }
+.facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.fact-ico { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.fact-map { width: 64px; height: auto; overflow: visible; }
+.fact-map path { fill: rgba(245, 199, 37, 0.12); stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; }
+.fact-map circle { fill: var(--accent); }
+.fact-yt { width: 44px; height: 44px; }
+.fact-uni { width: 48px; height: 48px; }
+.fact-apps .app { width: 28px; height: 28px; font-size: 12px; }
+.facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .facts dd { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
 .facts dd span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
 
@@ -478,7 +485,9 @@ em {
 @media (max-width: 560px) {
   .hero-cta, .hero-cta .btn { width: 100%; }
   .section-head--split { align-items: flex-start; flex-direction: column; }
-  .facts > div { grid-template-columns: 1fr; gap: 4px; }
+  .facts > div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; }
+  .facts dt { grid-column: 1 / -1; }
+  .fact-apps { display: grid; grid-template-columns: repeat(2, 28px); }
   .slider.is-grid .track { grid-template-columns: 1fr; }
   .slider-foot { flex-wrap: wrap; }
   .progress { flex-basis: 100%; max-width: none; }
