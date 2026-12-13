@@ -99,12 +99,11 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
-.eyebrow-sep, .eyebrow-dim { color: var(--dim); }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(245, 199, 37, 0.14); flex: none; }
 .dot--green { background: var(--green); box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.16); }
 
 .display {
-  font-size: clamp(2.9rem, 10.4vw, 9.25rem);
+  font-size: clamp(2.5rem, 7.2vw, 6.25rem);
   font-weight: 600;
   line-height: 0.96;
   letter-spacing: -0.045em;
@@ -472,9 +471,6 @@ em {
 }
 @media (max-width: 560px) {
   .hero-cta, .hero-cta .btn { width: 100%; }
-  .hero-eyebrow { row-gap: 4px; }
-  .hero-eyebrow .eyebrow-sep { display: none; }
-  .hero-eyebrow .eyebrow-dim { flex-basis: 100%; padding-left: 17px; }
   .section-head--split { align-items: flex-start; flex-direction: column; }
   .ticks { grid-template-columns: 1fr; }
   .facts > div { grid-template-columns: 1fr; gap: 4px; }
