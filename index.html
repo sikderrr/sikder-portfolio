@@ -1,1652 +1,288 @@
 ﻿<!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
+<html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Sikder | Video Editor &amp; Thumbnail Designer</title>
-  
-  <!-- Favicon / Meta -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FFD23F'/%3E%3Cpath d='M25 17V47L49 32Z' fill='%230F0F10' stroke='%230F0F10' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <meta name="description" content="Portfolio of Sikder Rakibul Islam — Video Editor and High-CTR Thumbnail Designer. Turning raw footage into high-retention stories.">
-  <meta property="og:title" content="SIKDER. — Video Editor &amp; Thumbnail Designer">
-  <meta property="og:description" content="Portfolio of Sikder Rakibul Islam — Video Editor and High-CTR Thumbnail Designer. Turning raw footage into high-retention stories.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sikder — Video Editor &amp; Thumbnail Designer</title>
+  <meta name="description" content="Sikder Rakibul Islam — video editor and thumbnail designer. Raw footage turned into videos people finish, and the frame that makes them press play.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sikderrr.github.io/sikder-portfolio/">
+  <meta property="og:title" content="Sikder — Video Editor &amp; Thumbnail Designer">
+  <meta property="og:description" content="Raw footage turned into videos people finish, and the frame that makes them press play.">
+  <meta property="og:image" content="https://sikderrr.github.io/sikder-portfolio/assets/thumbnails/thumb_beyond_everything.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23F5C725'/%3E%3Cpath d='M25 17V47L49 32Z' fill='%230a0a0b' stroke='%230a0a0b' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+
   <script>
-    document.documentElement.classList.add('js-enabled');
-    window.addEventListener('pageshow', function() {
-      var navigation = performance.getEntriesByType('navigation')[0];
-      if (!navigation || navigation.type !== 'reload') return;
-      var root = document.documentElement;
-      var scrollBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = 'auto';
-      window.scrollTo(0, 0);
-      requestAnimationFrame(function() {
-        root.style.scrollBehavior = scrollBehavior;
-      });
-    });
-  </script>
-  <!-- Tailwind CSS runtime; this page does not use the forms or container-query plugins. -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <!-- Tailwind Custom Configuration -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            dark: {
-              950: '#090a0b',
-              900: '#0d0e11',
-              850: '#121418',
-              800: '#171a1f',
-              700: '#232730',
-              600: '#343946'
-            },
-            accent: {
-              yellow: '#F5C725',
-              yellowHover: '#e0b51f'
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <!-- BEGIN: Custom Styles & Motion Keyframes -->
-  <style data-purpose="base-styling">
-    body {
-      background-color: #0b0c0e;
-      color: #f3f4f6;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-      overflow-x: hidden;
-    }
-    ::selection {
-      background-color: #F5C725;
-      color: #000000;
-    }
-    /* Ambient Spotlight Background Layer */
-    #ambient-spotlight {
-      display: none;
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: none;
-    }
-    /* Micro Motion & Reveals */
-    .reveal-item {
-      opacity: 1;
-      transform: none;
-    }
-    .js-enabled .reveal-item {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .js-enabled .reveal-item.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    /* Ambient Pulsing Text Highlights */
-    @keyframes glow-pulse {
-      0%, 100% {
-        text-shadow: 0 0 12px rgba(245, 199, 37, 0.35), 0 0 28px rgba(245, 199, 37, 0.15);
-      }
-      50% {
-        text-shadow: 0 0 24px rgba(245, 199, 37, 0.65), 0 0 45px rgba(245, 199, 37, 0.35);
-      }
-    }
-    .animate-glow-text {
-      animation: glow-pulse 3.5s ease-in-out infinite;
-    }
-    .motion-paused {
-      animation-play-state: paused !important;
-    }
-    /* Subtle Playhead Scanning & Breathing */
-    @keyframes playhead-breathe {
-      0%, 100% {
-        box-shadow: 0 0 8px #F5C725;
-        opacity: 0.92;
-      }
-      50% {
-        box-shadow: 0 0 18px #F5C725, 0 0 32px rgba(245, 199, 37, 0.6);
-        opacity: 1;
-      }
-    }
-    .playhead-glow {
-      animation: playhead-breathe 2.4s ease-in-out infinite;
-    }
-    /* Audio Waveform Live Pulse */
-    @keyframes wave-bounce {
-      0%, 100% { transform: scaleY(0.7); }
-      50% { transform: scaleY(1.35); }
-    }
-    .waveform-bar {
-      display: inline-block;
-      width: 2px;
-      background-color: #34d399;
-      border-radius: 9999px;
-      margin: 0 1px;
-      transform-origin: center;
-      animation: wave-bounce 1.6s ease-in-out infinite alternate;
-    }
-    /* Card Lift and Glow Utilities */
-    .card-motion {
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-    }
-    .card-motion:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7);
-    }
-    /* Button and Pill Micro-interaction */
-    .btn-motion {
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-motion:hover {
-      transform: translateY(-2px);
-    }
-    .btn-motion:active {
-      transform: translateY(0);
-    }
-    /* Selected-work carousel: keep the interaction clean and borderless. */
-    #work-feed {
-      direction: rtl;
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    #work-feed > .project-card {
-      direction: ltr;
-    }
-    #work-feed::-webkit-scrollbar {
-      display: none;
-    }
-    #work-filters {
-      width: max-content;
-      max-width: 100%;
-    }
-    .work-carousel-shell {
-      position: relative;
-    }
-    .work-carousel-shell::after {
-      content: "‹";
-      position: absolute;
-      z-index: 2;
-      top: 50%;
-      left: 0;
-      display: flex;
-      width: 4.5rem;
-      height: 3.5rem;
-      align-items: center;
-      justify-content: center;
-      color: rgba(243, 244, 246, 0.72);
-      font-size: 2.75rem;
-      font-weight: 300;
-      line-height: 1;
-      background: linear-gradient(270deg, transparent, rgba(11, 12, 14, 0.82) 72%);
-      backdrop-filter: blur(2px);
-      pointer-events: none;
-      transform: translateY(-50%);
-      transition: opacity 240ms ease;
-    }
-    .work-carousel-shell.is-at-end::after {
-      opacity: 0;
-    }
-    #work-feed {
-      padding-left: 3.5rem;
-    }
-    @media (min-width: 768px) {
-      #work-feed {
-        padding-left: 4.5rem;
-      }
-    }
-    /* Thumbnail artwork stays clean; show only its title beneath the image. */
-    .project-card[data-type="thumb"] > div:first-child > .relative.z-10,
-    .project-card[data-type="thumb"] > div:first-child > span,
-    .project-card[data-type="thumb"] > div:nth-child(2) > div > span,
-    .project-card[data-type="thumb"] > div:nth-child(2) > span {
-      display: none;
-    }
-    .project-card[data-type="thumb"] img {
-      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .project-card[data-type="thumb"]:hover img {
-        transform: scale(1.025);
-      }
-    }
-    #project-dialog.thumbnail-lightbox {
-      width: min(94vw, 1280px);
-      max-width: none;
-    }
-    #project-dialog.thumbnail-lightbox .project-dialog-header {
-      position: absolute;
-      inset: 0 0 auto auto;
-      z-index: 2;
-      border: 0;
-      background: transparent;
-      pointer-events: none;
-    }
-    #project-dialog.thumbnail-lightbox .project-dialog-heading,
-    #project-dialog.thumbnail-lightbox .project-dialog-details {
-      display: none;
-    }
-    #project-dialog.thumbnail-lightbox #dialog-close {
-      pointer-events: auto;
-      background: rgba(0, 0, 0, 0.72);
-    }
-    /* Keep the existing navigation and headings readable on narrow screens. */
-    @media (max-width: 640px) {
-      header > div.max-w-6xl {
-        padding-inline: 1rem;
-      }
-      header nav.text-sm {
-        gap: clamp(0.3rem, 1.6vw, 0.65rem);
-        font-size: clamp(0.58rem, 2.9vw, 0.75rem);
-      }
-      header nav > :not([hidden]) ~ :not([hidden]) {
-        margin-left: 0 !important;
-      }
-      #project-dialog {
-        max-width: 94vw;
-      }
-      #grid-modal {
-        width: 94vw;
-      }
-      #grid-modal .grid-modal-header {
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        padding: 1rem;
-      }
-      #grid-modal .grid-modal-title-group,
-      #grid-modal .grid-modal-actions {
-        width: 100%;
-      }
-      #grid-modal .grid-modal-actions {
-        justify-content: space-between;
-        gap: 0.5rem;
-      }
-    }
-    @media (max-width: 420px) {
-      #hero h1 {
-        font-size: clamp(2rem, 10.5vw, 3rem);
-      }
-      #about h3 {
-        font-size: clamp(1.25rem, 6vw, 1.5rem);
-      }
-      #contact h2 {
-        font-size: clamp(1.5rem, 7vw, 2.25rem);
-      }
-    }
-    @media (max-width: 350px) {
-      header > div.max-w-6xl {
-        height: auto;
-        min-height: 5rem;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        padding-block: 0.75rem;
-      }
-      header nav.text-sm {
-        flex-basis: 100%;
-        justify-content: space-between;
-        gap: 0.5rem;
-        font-size: 0.75rem;
-      }
-    }
-    @media (max-width: 400px) {
-      .software-grid.grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-    /* Lightbox Modal Backdrop */
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-    }
-    @supports (transition-behavior: allow-discrete) {
-      dialog {
-        opacity: 0;
-        transform: scale(0.985);
-        transition: opacity 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), display 180ms allow-discrete, overlay 180ms allow-discrete;
-      }
-      dialog[open] {
-        opacity: 1;
-        transform: scale(1);
-      }
-      @starting-style {
-        dialog[open] {
-          opacity: 0;
-          transform: scale(0.985);
-        }
-      }
-    }
-    /* Accessibility: Respect Reduced Motion */
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-item {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      .waveform-bar,
-      .animate-glow-text,
-      .playhead-glow {
-        animation: none !important;
-      }
-      .card-motion,
-      .btn-motion {
-        transform: none !important;
-        transition: none !important;
-      }
-      .work-carousel-shell::after {
-        transition: none;
-      }
-      dialog {
-        transition: none !important;
-        transform: none !important;
-      }
-    }
-  </style>
-  <!-- END: Custom Styles -->
-</head>
-<body class="font-sans antialiased text-gray-100 selection:bg-accent-yellow selection:text-black relative">
-  <!-- Ambient Spotlight Follower Layer -->
-  <div aria-hidden="true" id="ambient-spotlight"></div>
-  <!-- BEGIN: MainHeader -->
-  <header class="w-full sticky top-0 z-50 backdrop-blur-md bg-[#0b0c0e]/85 border-b border-white/5 transition-all duration-300">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Site Logo / Wordmark -->
-      <a class="text-xl font-black tracking-tight text-white flex items-center gap-0.5 hover:opacity-90 hover:scale-[1.02] transition-transform duration-200" data-purpose="brand-logo" href="#">
-        SIKDER<span class="text-accent-yellow text-2xl leading-none animate-pulse">.</span>
-      </a>
-      <!-- Desktop Navigation Links -->
-      <nav class="flex items-center space-x-8 text-sm font-medium text-gray-400" data-purpose="desktop-nav">
-        <a class="hover:text-white hover:-translate-y-0.5 transition-all duration-200" href="#work">Work</a>
-        <a class="hover:text-white hover:-translate-y-0.5 transition-all duration-200" href="#skills">Skills</a>
-        <a class="hover:text-white hover:-translate-y-0.5 transition-all duration-200" href="#about">About</a>
-        <a class="hover:text-white hover:-translate-y-0.5 transition-all duration-200" href="#contact">Contact</a>
-        <a class="hover:text-white hover:-translate-y-0.5 transition-all duration-200" href="assets/resume/Sikder_Rakibul_Islam_Resume.pdf" download="Sikder_Rakibul_Islam_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-      </nav>
-    </div>
-  </header>
-  <!-- END: MainHeader -->
-  <!-- BEGIN: MainContent -->
-  <main class="max-w-6xl mx-auto px-6 relative z-10">
-    <!-- BEGIN: HeroSection -->
-    <section class="pt-16 pb-20 md:pt-24 md:pb-28 reveal-item" data-purpose="hero" id="hero">
-      <div class="max-w-3xl">
-        <!-- Sub-kicker / Category Tag -->
-        <div class="inline-flex items-center gap-2 mb-6 text-xs uppercase tracking-widest font-semibold text-gray-400 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/5 backdrop-blur-sm">
-          <span class="w-2 h-2 rounded-full bg-accent-yellow inline-block animate-pulse shadow-[0_0_8px_#F5C725]"></span>
-          <span>VIDEO EDITOR / THUMBNAIL DESIGNER</span>
-        </div>
-        <!-- Big Bold Title -->
-        <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
-          I cut the video.<br/>
-          I design <span class="text-accent-yellow inline-block animate-glow-text">the click.</span>
-        </h1>
-        <!-- Supporting Lead Text -->
-        <p class="text-base sm:text-lg text-gray-400 leading-relaxed max-w-xl mb-9">
-          I turn raw footage into videos people finish, and design the frame that makes them press play.
-        </p>
-        <!-- CTA Action Buttons -->
-        <div class="flex flex-wrap items-center gap-4">
-          <a class="btn-motion inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-accent-yellow text-black font-bold text-sm hover:bg-accent-yellowHover transition duration-200 shadow-lg shadow-accent-yellow/20 hover:shadow-accent-yellow/35" href="#work">
-            Browse projects →
-          </a>
-          <a class="btn-motion inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#16181d] text-gray-200 font-semibold text-sm border border-white/10 hover:border-white/20 hover:bg-[#1f2229] transition duration-200 shadow-md" href="#about">
-            About me
-          </a>
-        </div>
-      </div>
-      <!-- BEGIN: VideoEditingTimelineMockup -->
-      <!-- Visual representation of an editing workspace timeline -->
-      <div class="mt-16 w-full rounded-2xl bg-[#111317] border border-white/10 p-4 md:p-6 shadow-2xl relative overflow-hidden group hover:border-accent-yellow/30 transition-all duration-500" data-purpose="timeline-workspace">
-        <!-- Ambient internal glow -->
-        <div class="absolute -right-20 -top-20 w-64 h-64 bg-accent-yellow/5 rounded-full blur-3xl pointer-events-none group-hover:bg-accent-yellow/10 transition-all duration-700"></div>
-        <!-- Timeline Header Bar: Time Ruler -->
-        <div class="relative w-full border-b border-white/10 pb-3 flex justify-between text-[11px] font-mono text-gray-500 select-none">
-          <span class="w-12 text-left">00:00</span>
-          <span class="w-12 text-center">00:10</span>
-          <span class="w-12 text-center text-accent-yellow font-bold drop-shadow-[0_0_6px_rgba(245,199,37,0.5)]">00:20</span>
-          <span class="w-12 text-center">00:30</span>
-          <span class="w-12 text-center">00:40</span>
-          <span class="w-12 text-right">00:50</span>
-          
-          <!-- Current Playhead Indicator Pin -->
-          <div class="absolute left-[44%] -top-1 transform -translate-x-1/2 flex flex-col items-center z-20 pointer-events-none">
-            <span class="bg-accent-yellow text-black text-[9px] font-bold px-1.5 py-0.5 rounded shadow-lg">00:20:08</span>
-            <div class="w-[1.5px] h-32 md:h-36 bg-accent-yellow playhead-glow"></div>
-          </div>
-        </div>
-        <!-- Tracks Container -->
-        <div class="pt-4 space-y-2.5 text-xs font-mono select-none">
-          <!-- Track V2: Motion Graphics / Overlays -->
-          <div class="flex items-center gap-3 group/track hover:bg-white/[0.02] rounded px-1 -mx-1 transition-colors">
-            <span class="w-7 text-[10px] font-semibold text-gray-500 uppercase">V2</span>
-            <div class="flex-1 h-7 rounded bg-[#171a22] flex items-center px-2 gap-2 relative overflow-hidden">
-              <div class="w-1/4"></div>
-              <!-- Clip: Title Card -->
-              <div class="w-28 h-5 rounded bg-indigo-900/60 border border-indigo-500/40 text-indigo-200 text-[9px] flex items-center px-2 font-medium truncate hover:border-indigo-400 transition-colors">
-                TITLE CARD
-              </div>
-              <div class="w-20"></div>
-              <!-- Clip: Lower Third -->
-              <div class="w-36 h-5 rounded bg-indigo-900/60 border border-indigo-500/40 text-indigo-200 text-[9px] flex items-center px-2 font-medium truncate hover:border-indigo-400 transition-colors">
-                LOWER THIRD
-              </div>
-            </div>
-          </div>
-          <!-- Track V1: Main Video Clips -->
-          <div class="flex items-center gap-3 group/track hover:bg-white/[0.02] rounded px-1 -mx-1 transition-colors">
-            <span class="w-7 text-[10px] font-semibold text-gray-500 uppercase">V1</span>
-            <div class="flex-1 h-8 rounded bg-[#171a22] flex items-center gap-1.5 p-1 relative overflow-hidden">
-              <!-- Clip 1: A-ROLL -->
-              <div class="w-[28%] h-full rounded bg-[#27356d] border border-blue-400/30 text-blue-200 text-[10px] font-semibold flex items-center px-2 hover:border-blue-400/60 transition-colors">
-                A-ROLL
-              </div>
-              <!-- Clip 2: B-ROLL -->
-              <div class="w-[18%] h-full rounded bg-[#1a4a4d] border border-teal-400/30 text-teal-200 text-[10px] font-semibold flex items-center px-2 hover:border-teal-400/60 transition-colors">
-                B-ROLL
-              </div>
-              <!-- Clip 3: A-ROLL -->
-              <div class="w-[22%] h-full rounded bg-[#27356d] border border-blue-400/30 text-blue-200 text-[10px] font-semibold flex items-center px-2 hover:border-blue-400/60 transition-colors">
-                A-ROLL
-              </div>
-              <!-- Clip 4: B-ROLL -->
-              <div class="w-[16%] h-full rounded bg-[#1a4a4d] border border-teal-400/30 text-teal-200 text-[10px] font-semibold flex items-center px-2 hover:border-teal-400/60 transition-colors">
-                B-ROLL
-              </div>
-              <!-- Clip 5: A-ROLL -->
-              <div class="flex-1 h-full rounded bg-[#27356d] border border-blue-400/30 text-blue-200 text-[10px] font-semibold flex items-center px-2 hover:border-blue-400/60 transition-colors">
-                A-ROLL
-              </div>
-            </div>
-          </div>
-          <!-- Track A1: Audio Waveform -->
-          <div class="flex items-center gap-3 group/track hover:bg-white/[0.02] rounded px-1 -mx-1 transition-colors">
-            <span class="w-7 text-[10px] font-semibold text-gray-500 uppercase">A1</span>
-            <div class="flex-1 h-8 rounded bg-[#171a22] flex items-center px-2 overflow-hidden border border-emerald-950/40">
-              <!-- Stylized animated procedural waveform bars -->
-              <div class="flex items-center w-full justify-between h-4 opacity-80 overflow-hidden">
-                <span class="waveform-bar h-2" style="animation-delay: 0.1s"></span><span class="waveform-bar h-4" style="animation-delay: 0.3s"></span>
-                <span class="waveform-bar h-3" style="animation-delay: 0.5s"></span><span class="waveform-bar h-1" style="animation-delay: 0.2s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.4s"></span><span class="waveform-bar h-3" style="animation-delay: 0.6s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.15s"></span><span class="waveform-bar h-4" style="animation-delay: 0.35s"></span>
-                <span class="waveform-bar h-1" style="animation-delay: 0.25s"></span><span class="waveform-bar h-3" style="animation-delay: 0.55s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.45s"></span><span class="waveform-bar h-2" style="animation-delay: 0.65s"></span>
-                <span class="waveform-bar h-3" style="animation-delay: 0.2s"></span><span class="waveform-bar h-4" style="animation-delay: 0.5s"></span>
-                <span class="waveform-bar h-1" style="animation-delay: 0.1s"></span><span class="waveform-bar h-2" style="animation-delay: 0.4s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.3s"></span><span class="waveform-bar h-3" style="animation-delay: 0.7s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.25s"></span><span class="waveform-bar h-4" style="animation-delay: 0.6s"></span>
-                <span class="waveform-bar h-1" style="animation-delay: 0.15s"></span><span class="waveform-bar h-3" style="animation-delay: 0.45s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.35s"></span><span class="waveform-bar h-2" style="animation-delay: 0.55s"></span>
-                <span class="waveform-bar h-3" style="animation-delay: 0.2s"></span><span class="waveform-bar h-4" style="animation-delay: 0.65s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.1s"></span><span class="waveform-bar h-1" style="animation-delay: 0.3s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.5s"></span><span class="waveform-bar h-3" style="animation-delay: 0.4s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.25s"></span><span class="waveform-bar h-4" style="animation-delay: 0.6s"></span>
-                <span class="waveform-bar h-1" style="animation-delay: 0.15s"></span><span class="waveform-bar h-3" style="animation-delay: 0.35s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.55s"></span><span class="waveform-bar h-2" style="animation-delay: 0.45s"></span>
-                <span class="waveform-bar h-3" style="animation-delay: 0.2s"></span><span class="waveform-bar h-4" style="animation-delay: 0.65s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.1s"></span><span class="waveform-bar h-3" style="animation-delay: 0.3s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.5s"></span><span class="waveform-bar h-1" style="animation-delay: 0.25s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.4s"></span><span class="waveform-bar h-4" style="animation-delay: 0.6s"></span>
-                <span class="waveform-bar h-3" style="animation-delay: 0.35s"></span><span class="waveform-bar h-2" style="animation-delay: 0.15s"></span>
-                <span class="waveform-bar h-4" style="animation-delay: 0.55s"></span><span class="waveform-bar h-1" style="animation-delay: 0.45s"></span>
-                <span class="waveform-bar h-3" style="animation-delay: 0.2s"></span><span class="waveform-bar h-4" style="animation-delay: 0.65s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.1s"></span><span class="waveform-bar h-4" style="animation-delay: 0.3s"></span>
-                <span class="waveform-bar h-3" style="animation-delay: 0.5s"></span><span class="waveform-bar h-1" style="animation-delay: 0.25s"></span>
-                <span class="waveform-bar h-2" style="animation-delay: 0.4s"></span><span class="waveform-bar h-4" style="animation-delay: 0.6s"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- END: VideoEditingTimelineMockup -->
-    </section>
-    <!-- END: HeroSection -->
-    <!-- BEGIN: SkillsSection -->
-    <section class="py-16 md:py-24 border-t border-white/5 reveal-item" data-purpose="skills-showcase" id="skills">
-      <!-- Section Header -->
-      <div class="mb-12">
-        <div class="inline-flex items-center gap-2 mb-3 text-xs uppercase tracking-widest font-mono font-bold text-accent-yellow">
-          <span class="w-2 h-2 rounded-full bg-accent-yellow inline-block animate-pulse shadow-[0_0_8px_#F5C725]"></span>
-          <span>// CORE CRAFT &amp; SKILLS</span>
-        </div>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
-          Built for retention. <span class="text-accent-yellow inline-block animate-glow-text">Engineered for the click.</span>
-        </h2>
-      </div>
-      <!-- Two Software-Inspired Interactive Skill Cards Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-7">
-        
-        <!-- Skill Card 1: Video Editing (NLE Software & Inspector Mockup) -->
-        <div class="card-motion rounded-2xl bg-[#111317] border border-white/10 p-5 md:p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between h-full group hover:border-accent-yellow/40">
-          <div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-white/5">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-accent-yellow/10 border border-accent-yellow/40 flex items-center justify-center text-accent-yellow shadow-inner shrink-0 group-hover:scale-110 group-hover:bg-accent-yellow/20 transition-all duration-300" title="Video Editing">
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zm-6.5 12.5v-5l4.5 2.5-4.5 2.5z"></path></svg>
-                </div>
-                <div>
-                  <h3 class="text-xl md:text-2xl font-extrabold text-white tracking-tight leading-none transition-colors duration-300">Video Editing</h3>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 select-none shrink-0">
-                <div class="btn-motion flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#16181d] border border-[#9999FF]/40 shadow-[0_0_12px_rgba(153,153,255,0.25)] hover:border-[#9999FF] hover:shadow-[0_0_18px_rgba(153,153,255,0.5)]">
-                  <div class="w-6 h-6 rounded bg-gradient-to-br from-[#000080] to-[#00005b] border border-[#9999FF]/50 flex items-center justify-center text-[#9999FF] font-black text-xs shadow-[0_0_8px_rgba(153,153,255,0.5)]">Pr</div>
-                  <div class="flex flex-col"><span class="text-xs font-bold text-white leading-tight">Premiere Pro</span></div>
-                </div>
-                <div class="btn-motion flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#16181d] border border-[#cf96fd]/40 shadow-[0_0_12px_rgba(207,150,253,0.25)] hover:border-[#cf96fd] hover:shadow-[0_0_18px_rgba(207,150,253,0.5)]">
-                  <div class="w-6 h-6 rounded bg-gradient-to-br from-[#2d0047] to-[#16002b] border border-[#cf96fd]/50 flex items-center justify-center text-[#cf96fd] font-black text-xs shadow-[0_0_8px_rgba(207,150,253,0.5)]">Ae</div>
-                  <div class="flex flex-col"><span class="text-xs font-bold text-white leading-tight">After Effects</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Realistic Video Editing Suite Mockup -->
-          <div class="rounded-xl bg-[#0d0e11] border border-white/10 overflow-hidden shadow-2xl select-none text-xs font-mono flex-1 flex flex-col justify-between group-hover:border-white/20 transition-colors">
-            <!-- Window Top Chrome -->
-            <div class="bg-[#16181d] px-3 py-2 border-b border-white/10 flex items-center justify-between shrink-0">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-accent-yellow/80 inline-block"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 inline-block"></span>
-                <span class="ml-2 text-[10px] text-gray-400 font-sans tracking-wide">Final_Cut_Master_v4.prproj</span>
-              </div>
-              <div class="flex items-center gap-3 text-[10px] text-gray-400">
-                <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-accent-yellow font-bold">4K · 60fps</span>
-                <span class="text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>REC 709</span>
-              </div>
-            </div>
-            <!-- Main Editor Interface Area: Sidebar Tools + Program Monitor -->
-            <div class="flex border-b border-white/10 bg-[#121418] flex-1">
-              <!-- Micro Tool Palette -->
-              <div class="w-9 py-2 px-1 border-r border-white/10 bg-[#16181d] flex flex-col items-center gap-2 text-gray-400 shrink-0">
-                <button class="w-6 h-6 rounded bg-accent-yellow/15 text-accent-yellow border border-accent-yellow/30 flex items-center justify-center hover:scale-110 transition-transform" title="Selection Tool (V)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M4 0l16 12.279-6.951 1.17 4.325 8.817-3.596 1.734-4.35-8.879-5.428 5.428z"></path></svg>
-                </button>
-                <button class="w-6 h-6 rounded hover:bg-white/5 text-gray-400 hover:text-white flex items-center justify-center hover:scale-110 transition-transform" title="Razor Blade (C)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64z"></path></svg>
-                </button>
-                <button class="w-6 h-6 rounded hover:bg-white/5 text-gray-400 hover:text-white flex items-center justify-center hover:scale-110 transition-transform" title="Ripple Edit (B)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M10 9h4V6h3l-5-5-5 5h3v3zm-1 1H6V7l-5 5 5 5v-3h3v-4zm1 5h-4v3H3l5 5 5-5h-3v-3zm5-5v4h3v3l5-5-5-5v3h-3z"></path></svg>
-                </button>
-                <button class="w-6 h-6 rounded hover:bg-white/5 text-gray-400 hover:text-white flex items-center justify-center hover:scale-110 transition-transform" title="Slip Tool (Y)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 5h2v14H6zm10 0h2v14h-2zM9 13l3-3v2h2V8l3 3-3 3v-2h-2v2z"></path></svg>
-                </button>
-              </div>
-              <!-- Program Monitor -->
-              <div class="flex-1 p-2.5 flex flex-col items-center justify-center bg-[#0a0b0d]">
-                <div class="w-full aspect-[16/9] rounded bg-[#131722] border border-white/10 relative overflow-hidden flex items-center justify-center shadow-inner group/monitor">
-                  <!-- Cinematic footage background with color grade -->
-                  <div class="absolute inset-0 bg-gradient-to-tr from-[#0a1128] via-[#1a233e] to-[#2e153b] opacity-90"></div>
-                  <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-accent-yellow/20 blur-xl group-hover/monitor:scale-125 transition-transform duration-700"></div>
-                  <div class="absolute left-1/4 -top-8 w-28 h-28 rounded-full bg-indigo-500/20 blur-xl group-hover/monitor:scale-125 transition-transform duration-700"></div>
-                  
-                  <!-- Safe margin guides & rule-of-thirds grid -->
-                  <div class="absolute inset-2 border border-white/10 border-dashed rounded pointer-events-none"></div>
-                  <div class="absolute inset-0 grid grid-cols-3 pointer-events-none opacity-15">
-                    <div class="border-r border-white"></div>
-                    <div class="border-r border-white"></div>
-                    <div></div>
-                  </div>
-                  <!-- Subject Silhouette with Rim Lighting -->
-                  <div class="relative z-10 flex flex-col items-center justify-center group-hover/monitor:scale-105 transition-transform duration-500">
-                    <div class="w-14 h-14 rounded-full bg-[#1b2234] border-2 border-accent-yellow/60 shadow-[0_0_15px_rgba(245,199,37,0.35)] flex items-center justify-center">
-                      <svg class="w-8 h-8 text-accent-yellow fill-current" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
-                    </div>
-                    <div class="mt-1 px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-accent-yellow/30 text-[9px] font-mono text-accent-yellow">
-                      KEY SUBJECT · HOOK
-                    </div>
-                  </div>
-                  <!-- Monitor HUD Overlays -->
-                  <div class="absolute top-2 left-2 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm px-2 py-0.5 rounded text-[9px] text-gray-300 border border-white/10">
-                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                    <span>00:03:14:18</span>
-                  </div>
-                  <div class="absolute top-2 right-2 bg-black/70 backdrop-blur-sm px-1.5 py-0.5 rounded text-[9px] text-gray-400 border border-white/10">
-                    FIT · 100%
-                  </div>
-                  <!-- Transport Bar -->
-                  <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded border border-white/10 text-gray-300 text-[10px]">
-                    <span class="text-[9px] text-accent-yellow font-bold">IN 00:00:00</span>
-                    <div class="flex items-center gap-2.5 text-gray-300">
-                      <button class="hover:text-white hover:scale-110 transition-transform"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"></path></svg></button>
-                      <button class="w-5 h-5 rounded-full bg-accent-yellow text-black flex items-center justify-center font-bold shadow hover:scale-115 transition-transform"><svg class="w-2.5 h-2.5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></button>
-                      <button class="hover:text-white hover:scale-110 transition-transform"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"></path></svg></button>
-                    </div>
-                    <span class="text-[9px] text-gray-400">OUT 00:08:42</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- Precision Multi-Track Timeline -->
-            <div class="p-3 bg-[#111317] space-y-1.5 relative overflow-hidden shrink-0">
-              <!-- Active Glowing Playhead Needle -->
-              <div class="absolute left-[42%] top-0 bottom-0 w-[2px] bg-accent-yellow playhead-glow z-30 pointer-events-none flex flex-col items-center">
-                <div class="w-2.5 h-2.5 bg-accent-yellow rotate-45 -mt-1 shadow"></div>
-                <div class="mt-1 px-1 py-0.5 rounded bg-accent-yellow text-black text-[8px] font-bold tracking-tight shadow">00:03:14</div>
-              </div>
-              <!-- Track V2: Overlay & Motion Graphics -->
-              <div class="flex items-center gap-2">
-                <span class="w-5 text-[9px] font-bold text-gray-500 text-right">V2</span>
-                <div class="flex-1 h-5 rounded bg-[#171a22] flex items-center gap-1.5 px-1 overflow-hidden border border-white/5 relative hover:border-white/15 transition-colors">
-                  <div class="w-[15%]"></div>
-                  <div class="w-[28%] h-3.5 rounded bg-[#8b5cf6]/40 border border-[#cf96fd]/50 text-[#cf96fd] text-[8px] font-semibold flex items-center justify-between px-1.5 truncate">
-                    <span>TITLE_HOOK</span>
-                    <span class="text-[7px] opacity-70">FX</span>
-                  </div>
-                  <div class="w-[18%]"></div>
-                  <div class="w-[24%] h-3.5 rounded bg-[#1a4a4d] border border-teal-400/40 text-teal-200 text-[8px] font-semibold flex items-center px-1.5 truncate">
-                    <span>B-ROLL_4K</span>
-                  </div>
-                </div>
-              </div>
-              <!-- Track V1: Main A-Roll talking head cuts -->
-              <div class="flex items-center gap-2">
-                <span class="w-5 text-[9px] font-bold text-gray-500 text-right">V1</span>
-                <div class="flex-1 h-6 rounded bg-[#171a22] flex items-center gap-0.5 p-0.5 overflow-hidden border border-white/5 relative hover:border-white/15 transition-colors">
-                  <div class="w-[22%] h-full rounded bg-[#27356d] border border-blue-400/40 text-blue-200 text-[9px] font-semibold flex items-center px-1.5 justify-between">
-                    <span class="truncate">A-ROLL_01</span>
-                    <span class="w-1 h-1 bg-blue-300 rounded-full"></span>
-                  </div>
-                  <div class="w-[20%] h-full rounded bg-[#203254] border border-blue-400/40 text-blue-200 text-[9px] font-semibold flex items-center px-1.5 justify-between">
-                    <span class="truncate">A-ROLL_02</span>
-                    <span class="w-1 h-1 bg-accent-yellow rounded-full"></span>
-                  </div>
-                  <div class="w-[26%] h-full rounded bg-[#27356d] border border-blue-400/40 text-blue-200 text-[9px] font-semibold flex items-center px-1.5 justify-between">
-                    <span class="truncate">A-ROLL_03</span>
-                    <span class="w-1 h-1 bg-blue-300 rounded-full"></span>
-                  </div>
-                  <div class="flex-1 h-full rounded bg-[#203254] border border-blue-400/40 text-blue-200 text-[9px] font-semibold flex items-center px-1.5 truncate">
-                    <span>A-ROLL_04</span>
-                  </div>
-                </div>
-              </div>
-              <!-- Track A1: Voice Dialogue & Soundwaves -->
-              <div class="flex items-center gap-2">
-                <span class="w-5 text-[9px] font-bold text-gray-500 text-right">A1</span>
-                <div class="flex-1 h-5 rounded bg-[#171a22] flex items-center px-1.5 overflow-hidden border border-emerald-950/40">
-                  <div class="flex items-center w-full justify-between h-3 opacity-90">
-                    <span class="waveform-bar h-1.5" style="animation-delay: 0.1s"></span><span class="waveform-bar h-3" style="animation-delay: 0.3s"></span><span class="waveform-bar h-2" style="animation-delay: 0.5s"></span><span class="waveform-bar h-1" style="animation-delay: 0.2s"></span>
-                    <span class="waveform-bar h-3" style="animation-delay: 0.4s"></span><span class="waveform-bar h-2.5" style="animation-delay: 0.6s"></span><span class="waveform-bar h-1.5" style="animation-delay: 0.15s"></span><span class="waveform-bar h-3" style="animation-delay: 0.35s"></span>
-                    <span class="waveform-bar h-1" style="animation-delay: 0.25s"></span><span class="waveform-bar h-2.5" style="animation-delay: 0.55s"></span><span class="waveform-bar h-3" style="animation-delay: 0.45s"></span><span class="waveform-bar h-1.5" style="animation-delay: 0.65s"></span>
-                    <span class="waveform-bar h-3" style="animation-delay: 0.2s"></span><span class="waveform-bar h-2" style="animation-delay: 0.5s"></span><span class="waveform-bar h-1" style="animation-delay: 0.1s"></span><span class="waveform-bar h-3" style="animation-delay: 0.4s"></span>
-                    <span class="waveform-bar h-2.5" style="animation-delay: 0.3s"></span><span class="waveform-bar h-1.5" style="animation-delay: 0.7s"></span><span class="waveform-bar h-3" style="animation-delay: 0.25s"></span><span class="waveform-bar h-2" style="animation-delay: 0.6s"></span>
-                    <span class="waveform-bar h-1.5" style="animation-delay: 0.15s"></span><span class="waveform-bar h-3" style="animation-delay: 0.45s"></span><span class="waveform-bar h-2.5" style="animation-delay: 0.35s"></span><span class="waveform-bar h-1" style="animation-delay: 0.55s"></span>
-                    <span class="waveform-bar h-3" style="animation-delay: 0.2s"></span><span class="waveform-bar h-1.5" style="animation-delay: 0.65s"></span><span class="waveform-bar h-2" style="animation-delay: 0.1s"></span><span class="waveform-bar h-3" style="animation-delay: 0.4s"></span>
-                  </div>
-                </div>
-              </div>
-              <!-- Track A2: SFX & Music Bed -->
-              <div class="flex items-center gap-2">
-                <span class="w-5 text-[9px] font-bold text-gray-500 text-right">A2</span>
-                <div class="flex-1 h-4 rounded bg-[#171a22] flex items-center px-1 gap-1 overflow-hidden border border-white/5">
-                  <div class="w-16 h-2.5 rounded bg-amber-500/20 border border-amber-500/30 text-[7px] text-amber-300 font-sans px-1 truncate flex items-center">WHOOSH</div>
-                  <div class="w-8"></div>
-                  <div class="w-20 h-2.5 rounded bg-amber-500/20 border border-amber-500/30 text-[7px] text-amber-300 font-sans px-1 truncate flex items-center">RISER_SFX</div>
-                  <div class="flex-1 h-2 rounded bg-accent-yellow/10 border border-accent-yellow/20"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- Skill Card 2: Thumbnail Design (Photoshop & High-CTR Canvas Mockup) -->
-        <div class="card-motion rounded-2xl bg-[#111317] border border-white/10 p-5 md:p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between h-full group hover:border-accent-yellow/40">
-          <div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-white/5">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-accent-yellow/10 border border-accent-yellow/40 flex items-center justify-center text-accent-yellow shadow-inner shrink-0 group-hover:scale-110 group-hover:bg-accent-yellow/20 transition-all duration-300" title="Thumbnail Design">
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M21 3H3C1.9 3 1 3.9 1 5v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H4c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h16c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1zm-8.5-4.5l-2.5 3.01L7.25 15l-3.25 4h16l-5.5-7.5z"></path><circle cx="8.5" cy="9.5" r="1.5"></circle></svg>
-                </div>
-                <div>
-                  <h3 class="text-xl md:text-2xl font-extrabold text-white tracking-tight leading-none transition-colors duration-300">Thumbnail Design</h3>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 select-none shrink-0">
-                <div class="btn-motion flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#16181d] border border-[#31A8FF]/40 shadow-[0_0_12px_rgba(49,168,255,0.25)] hover:border-[#31A8FF] hover:shadow-[0_0_18px_rgba(49,168,255,0.5)]">
-                  <div class="w-6 h-6 rounded bg-gradient-to-br from-[#001d3d] to-[#000c1a] border border-[#31A8FF]/50 flex items-center justify-center text-[#31A8FF] font-black text-xs shadow-[0_0_8px_rgba(49,168,255,0.5)]">Ps</div>
-                  <div class="flex flex-col"><span class="text-xs font-bold text-white leading-tight">Photoshop</span></div>
-                </div>
-                <div class="btn-motion flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#16181d] border border-[#FF9A00]/40 shadow-[0_0_12px_rgba(255,154,0,0.25)] hover:border-[#FF9A00] hover:shadow-[0_0_18px_rgba(255,154,0,0.5)]">
-                  <div class="w-6 h-6 rounded bg-gradient-to-br from-[#331b00] to-[#1a0d00] border border-[#FF9A00]/50 flex items-center justify-center text-[#FF9A00] font-black text-xs shadow-[0_0_8px_rgba(255,154,0,0.5)]">Ai</div>
-                  <div class="flex flex-col"><span class="text-xs font-bold text-white leading-tight">Illustrator</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Realistic Photoshop/Canvas Artboard Workspace -->
-          <div class="rounded-xl bg-[#0d0e11] border border-white/10 overflow-hidden shadow-2xl select-none text-xs font-mono flex-1 flex flex-col justify-between group-hover:border-white/20 transition-colors">
-            <!-- App Header & Workspace Breadcrumb -->
-            <div class="bg-[#16181d] px-3 py-2 border-b border-white/10 flex items-center justify-between shrink-0">
-              <div class="flex items-center gap-2">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-accent-yellow/80 inline-block"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 inline-block"></span>
-                </div>
-                <span class="text-[10px] text-gray-400 font-sans ml-1">High_CTR_Thumbnail_1280x720.psd</span>
-              </div>
-              <div class="flex items-center gap-2 text-[10px]">
-                <span class="text-gray-400">Zoom: <strong class="text-white">66.7%</strong></span>
-                <span class="px-1.5 py-0.5 rounded bg-accent-yellow/10 border border-accent-yellow/30 text-accent-yellow font-bold">RGB · 8bit</span>
-              </div>
-            </div>
-            <!-- Main Canvas Area with Floating Tools & Layers Inspector -->
-            <div class="relative p-2.5 bg-[#0a0b0d] flex items-center justify-center overflow-hidden flex-1 border-b border-white/10">
-              <!-- Photoshop Micro Toolbar on left edge -->
-              <div class="absolute left-2.5 top-2.5 bottom-2.5 w-7 rounded-lg bg-[#16181d]/90 backdrop-blur-md border border-white/10 z-20 flex flex-col items-center py-1.5 gap-2 text-gray-400 shrink-0">
-                <button class="w-5 h-5 rounded hover:bg-white/10 flex items-center justify-center text-accent-yellow hover:scale-110 transition-transform" title="Move (V)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M10 9h4V6h3l-5-5-5 5h3v3zm-1 1H6V7l-5 5 5 5v-3h3v-4zm1 5h-4v3H3l5 5 5-5h-3v-3zm5-5v4h3v3l5-5-5-5v3h-3z"></path></svg>
-                </button>
-                <button class="w-5 h-5 rounded bg-accent-yellow/20 text-accent-yellow border border-accent-yellow/40 flex items-center justify-center hover:scale-110 transition-transform" title="Selection (M)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 3h4v2H5v2H3V3zm14 0h4v4h-2V5h-2V3zM3 17h2v2h2v2H3v-4zm16 2h-2v2h4v-4h-2v2z"></path></svg>
-                </button>
-                <button class="w-5 h-5 rounded hover:bg-white/10 flex items-center justify-center hover:scale-110 transition-transform" title="Pen Tool (P)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></svg>
-                </button>
-                <button class="w-5 h-5 rounded hover:bg-white/10 flex items-center justify-center hover:scale-110 transition-transform" title="Type Tool (T)">
-                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M5 4v3h5.5v12h3V7H19V4z"></path></svg>
-                </button>
-              </div>
-              <!-- 16:9 Thumbnail Canvas -->
-              <div class="w-full aspect-[16/9] rounded-lg bg-[#07080a] border border-white/20 relative overflow-hidden shadow-2xl pl-6 group/canvas">
-                <!-- Dynamic Viral Thumbnail Composition -->
-                <div class="absolute inset-0 bg-gradient-to-tr from-[#1b0928] via-[#0b1424] to-[#1e1302]"></div>
-                
-                <!-- Dramatic lighting glow blooms -->
-                <div class="absolute -left-4 -bottom-4 w-40 h-40 rounded-full bg-accent-yellow/25 blur-2xl pointer-events-none group-hover/canvas:bg-accent-yellow/35 transition-colors duration-500"></div>
-                <div class="absolute -right-4 -top-4 w-36 h-36 rounded-full bg-[#8b5cf6]/30 blur-2xl pointer-events-none group-hover/canvas:bg-[#8b5cf6]/40 transition-colors duration-500"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-28 bg-red-500/10 blur-3xl pointer-events-none"></div>
-                <!-- YouTube Badge Floating in top right corner -->
-                <div class="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 bg-red-600/90 text-white px-1.5 py-0.5 rounded shadow border border-white/20 hover:scale-105 transition-transform">
-                  <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
-                  <span class="text-[8px] font-sans font-black tracking-tight">12% CTR</span>
-                </div>
-                <!-- Left Cutout Subject: Mask with Outer Stroke / Neon Rim -->
-                <div class="absolute left-8 bottom-0 z-10 flex flex-col items-center group-hover/canvas:translate-y-[-2px] transition-transform duration-300">
-                  <div class="relative">
-                    <!-- Neon rim stroke glow effect -->
-                    <div class="w-20 h-24 md:w-24 md:h-28 rounded-t-full bg-gradient-to-t from-accent-yellow via-amber-300 to-white p-0.5 shadow-[0_0_20px_rgba(245,199,37,0.5)]">
-                      <div class="w-full h-full rounded-t-full bg-[#151821] flex flex-col items-center justify-end pb-1 border-t border-white/40">
-                        <div class="w-10 h-10 rounded-full bg-[#202738] border border-accent-yellow/40 flex items-center justify-center text-accent-yellow mb-1 shadow-inner">
-                          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
-                        </div>
-                        <span class="text-[8px] font-sans font-bold text-gray-300">CREATOR</span>
-                      </div>
-                    </div>
-                    <!-- Bounding Box selection around subject cutout -->
-                    <div class="absolute -inset-1 border border-accent-yellow/70 border-dashed rounded pointer-events-none">
-                      <div class="absolute -top-1 -left-1 w-1.5 h-1.5 bg-accent-yellow border border-black"></div>
-                      <div class="absolute -top-1 -right-1 w-1.5 h-1.5 bg-accent-yellow border border-black"></div>
-                      <div class="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-accent-yellow border border-black"></div>
-                      <div class="absolute -bottom-1 -right-1 w-1.5 h-1.5 bg-accent-yellow border border-black"></div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Center-Right Viral Punchy Text with active Transform Box & Rotation -->
-                <div class="absolute right-8 top-1/3 -translate-y-1/2 z-20 group-hover/canvas:scale-105 transition-transform duration-300">
-                  <div class="relative transform -rotate-6 select-none">
-                    <!-- Transform Bounding Box Handles -->
-                    <div class="absolute -inset-2 border border-white/60 border-dashed rounded pointer-events-none">
-                      <div class="absolute -top-1 -left-1 w-2 h-2 bg-white border border-black shadow"></div>
-                      <div class="absolute -top-1 -right-1 w-2 h-2 bg-white border border-black shadow"></div>
-                      <div class="absolute -bottom-1 -left-1 w-2 h-2 bg-white border border-black shadow"></div>
-                      <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-black shadow"></div>
-                      <!-- Rotation handle pin -->
-                      <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-accent-yellow rounded-full border border-black"></div>
-                      <div class="absolute -top-4 left-1/2 w-[1px] h-3 bg-white/60"></div>
-                    </div>
-                    <!-- Bold High-Contrast Sticker Typography -->
-                    <div class="bg-accent-yellow text-black font-black text-base md:text-xl px-3 py-1 rounded shadow-[4px_4px_0_#000] tracking-tighter uppercase leading-none border-2 border-black">
-                      10X VIEWS
-                    </div>
-                    <div class="bg-white text-black font-black text-xs md:text-sm px-2.5 py-0.5 rounded shadow-[3px_3px_0_#000] tracking-tight uppercase leading-none border-2 border-black mt-1 ml-2">
-                      SECRET HOOK
-                    </div>
-                  </div>
-                </div>
-                <!-- Glowing Viral Curved Pointer Graphic -->
-                <div class="absolute right-20 bottom-3 z-15">
-                  <svg class="w-12 h-9 text-accent-yellow drop-shadow-[0_0_8px_rgba(245,199,37,0.7)] group-hover/canvas:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6" viewBox="0 0 100 60">
-                    <path d="M10 50 Q 55 55 75 25"></path>
-                    <path d="M60 20 L 78 23 L 73 40"></path>
-                  </svg>
-                </div>
-                <!-- Floating Mini Layers Palette Pill -->
-                <div class="absolute bottom-2 right-2 z-25 bg-[#121418]/90 backdrop-blur-md border border-white/10 rounded-lg p-1.5 shadow-xl text-[8px] space-y-1">
-                  <div class="flex items-center gap-1.5 px-1 py-0.5 rounded bg-accent-yellow/20 text-accent-yellow font-bold">
-                    <span class="text-[7px]">👁</span>
-                    <span>T 10X VIEWS</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 px-1 text-gray-300">
-                    <span class="text-[7px]">👁</span>
-                    <span>FX Subject Cutout</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 px-1 text-gray-400">
-                    <span class="text-[7px]">👁</span>
-                    <span>☼ Neon Glow Rim</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- Bottom Photoshop Layers & Asset Inspector Deck -->
-            <div class="p-3 bg-[#111317] space-y-1.5 relative overflow-hidden shrink-0">
-              <div class="flex items-center justify-between text-[10px] text-gray-400 pb-1 border-b border-white/5">
-                <div class="flex items-center gap-2">
-                  <span class="font-bold text-accent-yellow uppercase tracking-wider text-[9px]">LAYERS &amp; ASSETS</span>
-                  <span class="text-[8px] text-gray-500 font-mono">4 ACTIVE</span>
-                </div>
-                <div class="flex items-center gap-1.5 text-[8px]">
-                  <span class="px-1.5 py-0.5 rounded bg-[#16181d] border border-white/10 text-gray-300">Pass: Normal</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#16181d] border border-white/10 text-gray-300">Opac: 100%</span>
-                </div>
-              </div>
-              <!-- Layer Rows with Eye toggle & Color Tags -->
-              <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-                <div class="h-5 rounded bg-[#171a22] border border-accent-yellow/30 flex items-center justify-between px-2 text-[8px] text-accent-yellow font-semibold truncate hover:bg-white/[0.04] transition-colors">
-                  <div class="flex items-center gap-1.5 truncate">
-                    <span class="w-1.5 h-1.5 rounded-full bg-accent-yellow shrink-0"></span>
-                    <span class="truncate">L4 · Typography (10x Views)</span>
-                  </div>
-                  <span class="text-[7px] text-gray-400 shrink-0 font-mono">TXT</span>
-                </div>
-                <div class="h-5 rounded bg-[#171a22] border border-[#cf96fd]/40 flex items-center justify-between px-2 text-[8px] text-[#cf96fd] font-semibold truncate hover:bg-white/[0.04] transition-colors">
-                  <div class="flex items-center gap-1.5 truncate">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#8b5cf6] shrink-0"></span>
-                    <span class="truncate">L3 · Subject Cutout (Creator)</span>
-                  </div>
-                  <span class="text-[7px] text-gray-400 shrink-0 font-mono">MSK</span>
-                </div>
-                <div class="h-5 rounded bg-[#171a22] border border-teal-400/30 flex items-center justify-between px-2 text-[8px] text-teal-200 font-semibold truncate hover:bg-white/[0.04] transition-colors">
-                  <div class="flex items-center gap-1.5 truncate">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#35b5a2] shrink-0"></span>
-                    <span class="truncate">L2 · Glow Blooms &amp; Rim FX</span>
-                  </div>
-                  <span class="text-[7px] text-gray-400 shrink-0 font-mono">FX</span>
-                </div>
-                <div class="h-5 rounded bg-[#171a22] border border-blue-400/30 flex items-center justify-between px-2 text-[8px] text-blue-200 font-semibold truncate hover:bg-white/[0.04] transition-colors">
-                  <div class="flex items-center gap-1.5 truncate">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#27356d] shrink-0"></span>
-                    <span class="truncate">L1 · High-Contrast Gradient</span>
-                  </div>
-                  <span class="text-[7px] text-gray-400 shrink-0 font-mono">BKG</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- END: SkillsSection -->
-    <!-- BEGIN: SelectedWorkSection -->
-    <section class="py-16 md:py-24 border-t border-white/5 reveal-item" data-purpose="portfolio-showcase" id="work">
-      <!-- Section Header & Filter Pills -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <div class="inline-flex items-center gap-2 mb-3 text-xs uppercase tracking-widest font-mono font-bold text-accent-yellow">
-            <span class="w-2 h-2 rounded-full bg-accent-yellow inline-block animate-pulse shadow-[0_0_8px_#F5C725]"></span>
-            <span>// PORTFOLIO DIRECTORY</span>
-          </div>
-          <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">Selected work</h2>
-        </div>
-        
-        <!-- Filter Buttons: Video edits, Thumbnails -->
-          <div class="flex items-center p-1 rounded-full bg-[#111317] shrink-0 select-none" data-purpose="work-filters" id="work-filters">
-            <button class="filter-btn btn-motion px-5 py-2 rounded-full bg-accent-yellow text-black font-bold text-xs tracking-wide transition shadow-sm hover:bg-accent-yellowHover" data-filter="video">
-              Video edits (3)
-            </button>
-            <button class="filter-btn btn-motion px-5 py-2 rounded-full text-gray-400 font-medium text-xs tracking-wide hover:text-white transition" data-filter="thumb">
-              Thumbnails (8)
-            </button>
-          </div>
-      </div>
-      <!-- Horizontal project stream: swipe, trackpad, or scroll to explore. -->
-      <div class="work-carousel-shell" id="work-carousel-shell">
-      <div class="flex flex-row gap-6 w-full overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 pt-1" id="work-feed">
-        <!-- 3 YouTube Channel Videos -->
-        <!-- Card: Voyager 1: Beyond Everything -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="video" data-video-url="https://www.youtube.com/watch?v=mZSs4lW9-n8" data-title="Voyager 1: Beyond Everything" data-category="DOCUMENTARY · SPACE SCIENCE" data-desc="An interstellar documentary exploring humanity's farthest artificial emissary. Crafted with rhythmic timeline pacing, space telemetry HUDs, archival space restoration, and custom typography." data-role="Lead Video Editor, Motion Graphics Artist & Narrative Sequencing" data-tools="Premiere Pro, After Effects, Photoshop" data-image="assets/design/voyager-thumbnail-2.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/design/voyager-thumbnail-2.webp" alt="Voyager 1: Beyond Everything" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500" loading="lazy" decoding="async" width="1920" height="1080">
-            <div class="absolute inset-0 bg-gradient-to-br from-[#171a22]/70 to-[#0d0e11]/80 opacity-60 transition-opacity duration-300"></div>
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-        <svg class="w-6 h-6 fill-current ml-0.5 transition-transform duration-200" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-      </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-accent-yellow font-bold uppercase tracking-wider">Video Edit</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">DOCUMENTARY · SPACE SCIENCE</span>
-              <h3 class="text-lg md:text-xl font-bold text-white transition-colors duration-200">Voyager 1: Beyond Everything</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0 transition-colors">
-              <span>Watch Video</span>
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: Uttar Pradesh: Governance & Reality -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="video" data-video-url="https://www.youtube.com/watch?v=Ukf5jY53J3Y" data-title="Uttar Pradesh: Governance & Reality" data-category="INVESTIGATIVE JOURNALISM" data-desc="A fast-paced, investigative documentary exploring administration, infrastructure development, and policy realities in Uttar Pradesh with cinematic tension and sharp editorial cutting." data-role="Timeline Assembly, Editorial Pacing & Archival Curation" data-tools="Premiere Pro, After Effects, Photoshop" data-image="assets/design/uttar-pradesh-thumbnail.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/design/uttar-pradesh-thumbnail.webp" alt="Uttar Pradesh: Governance & Reality" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500" loading="lazy" decoding="async" width="1920" height="1080">
-            <div class="absolute inset-0 bg-gradient-to-br from-[#171a22]/70 to-[#0d0e11]/80 opacity-60 transition-opacity duration-300"></div>
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-        <svg class="w-6 h-6 fill-current ml-0.5 transition-transform duration-200" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-      </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-accent-yellow font-bold uppercase tracking-wider">Video Edit</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg md:text-xl font-bold text-white transition-colors duration-200">Uttar Pradesh: Governance & Reality</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0 transition-colors">
-              <span>Watch Video</span>
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: India Needs Jobs: Economic Dilemma -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="video" data-video-url="https://www.youtube.com/watch?v=wc0twYCiIvw" data-title="India Needs Jobs: Economic Dilemma" data-category="DATA MOTION DOCUMENTARY" data-desc="A data-backed analytical documentary breaking down national employment data, demographic challenges, and economic systems with custom animated charts and dynamic text callouts." data-role="Video Editing, Data Visualization & Motion Infographics" data-tools="Premiere Pro, After Effects, Photoshop" data-image="assets/design/india-needs-jobs-thumbnail.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/design/india-needs-jobs-thumbnail.webp" alt="India Needs Jobs: Economic Dilemma" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500" loading="lazy" decoding="async" width="1920" height="1080">
-            <div class="absolute inset-0 bg-gradient-to-br from-[#171a22]/70 to-[#0d0e11]/80 opacity-60 transition-opacity duration-300"></div>
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-        <svg class="w-6 h-6 fill-current ml-0.5 transition-transform duration-200" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-      </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-accent-yellow font-bold uppercase tracking-wider">Video Edit</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-lg md:text-xl font-bold text-white transition-colors duration-200">India Needs Jobs: Economic Dilemma</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0 transition-colors">
-              <span>Watch Video</span>
-              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- 8 High-CTR Thumbnails -->
-        <!-- Card: Farthest Human Object -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="Humanity's FARTHEST journey" data-category="YOUTUBE THUMBNAIL" data-desc="Space documentary thumbnail with hyper-focused lighting on spacecraft, cinematic dust, and bold distressed typography for high CTR." data-role="Visual Composition & Matte Painting" data-tools="Photoshop" data-image="assets/thumbnails/thumb_farthest_human_object.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/thumbnails/thumb_farthest_human_object.webp" alt="Humanity's FARTHEST journey" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1024" height="576">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">Humanity's FARTHEST journey</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0">
-              <span>View Artwork</span>
-              <svg class="w-3.5 h-3.5 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: Beyond Everything -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="Humanity's FARTHEST journey" data-category="YOUTUBE THUMBNAIL" data-desc="Deep existential space artwork featuring cinematic cosmic dust and typographic hierarchy calibrated for high click-through rate." data-role="Visual Composition & Layout Design" data-tools="Photoshop" data-image="assets/thumbnails/thumb_beyond_everything.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/thumbnails/thumb_beyond_everything.webp" alt="Humanity's FARTHEST journey" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1024" height="576">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">Humanity's FARTHEST journey</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0">
-              <span>View Artwork</span>
-              <svg class="w-3.5 h-3.5 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: Voyager 1 distance -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="Humanity's FARTHEST journey" data-category="YOUTUBE THUMBNAIL" data-desc="Voyager 1 thumbnail exploring the spacecraft's extraordinary distance from Earth." data-role="Thumbnail Design & Visual Composition" data-tools="Photoshop" data-image="assets/design/voyager-thumbnail-3.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/design/voyager-thumbnail-3.webp" alt="Humanity's FARTHEST journey" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1920" height="1080">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">Humanity's FARTHEST journey</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0">
-              <span>View Artwork</span>
-              <svg class="w-3.5 h-3.5 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: Reality of Yogi -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="The Reality of Yogi's Uttar Pradesh" data-category="YOUTUBE THUMBNAIL" data-desc="Documentary portrait with high micro-contrast and provocative editorial framing, designed for maximum engagement on political content." data-role="Portrait Composite & Typography" data-tools="Photoshop" data-image="assets/thumbnails/thumb_reality_of_yogi.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/thumbnails/thumb_reality_of_yogi.webp" alt="The Reality of Yogi's Uttar Pradesh" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1024" height="576">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">The Reality of Yogi's Uttar Pradesh</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0">
-              <span>View Artwork</span>
-              <svg class="w-3.5 h-3.5 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: No Jobs -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="Why Can't India Create Enough Jobs?" data-category="YOUTUBE THUMBNAIL" data-desc="High-impact thumbnail addressing India's job crisis with bold red typography and emotional portraiture for maximum click-through." data-role="Thumbnail Design & Visual Composition" data-tools="Photoshop" data-image="assets/thumbnails/thumb_no_jobs.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/thumbnails/thumb_no_jobs.webp" alt="Why Can't India Create Enough Jobs?" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1024" height="576">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">Why Can't India Create Enough Jobs?</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0">
-              <span>View Artwork</span>
-              <svg class="w-3.5 h-3.5 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: Unemployment Crisis -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="Why Can't India Create Enough Jobs?" data-category="YOUTUBE THUMBNAIL" data-desc="Political commentary thumbnail featuring bold red distressed typography with curtain-reveal composition for dramatic editorial impact." data-role="Thumbnail Design & Portrait Composite" data-tools="Photoshop" data-image="assets/thumbnails/thumb_unemployment_crisis.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/thumbnails/thumb_unemployment_crisis.webp" alt="Why Can't India Create Enough Jobs?" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1024" height="576">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">Why Can't India Create Enough Jobs?</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0">
-              <span>View Artwork</span>
-              <svg class="w-3.5 h-3.5 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </span>
-          </div>
-        </article>
-        <!-- Card: Sherman / Reality Check thumbnail 1 -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="Sherman The Real STORY | Reality Check" data-category="YOUTUBE THUMBNAIL" data-desc="Sherman documentary thumbnail exploring the story behind the subject." data-role="Thumbnail Design & Visual Composition" data-tools="Photoshop" data-image="assets/thumbnails/thumb_sherman_reality_check_1.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/thumbnails/thumb_sherman_reality_check_1.webp" alt="Sherman The Real STORY | Reality Check" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1024" height="576">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">Sherman The Real STORY | Reality Check</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0"><span>View Artwork</span></span>
-          </div>
-        </article>
-        <!-- Card: Sherman / Reality Check thumbnail 2 -->
-        <article class="project-card group cursor-pointer w-full min-w-full md:w-[calc(50%-12px)] md:min-w-[calc(50%-12px)] md:max-w-[calc(50%-12px)] shrink-0 snap-start" data-type="thumb" data-title="Sherman The Real STORY | Reality Check" data-category="YOUTUBE THUMBNAIL" data-desc="Alternate Sherman documentary thumbnail exploring the story behind the subject." data-role="Thumbnail Design & Visual Composition" data-tools="Photoshop" data-image="assets/thumbnails/thumb_sherman_reality_check_2.webp">
-          <div class="relative aspect-video rounded-2xl bg-[#121418] overflow-hidden border border-white/10 shadow-xl flex items-center justify-center">
-            <img src="assets/thumbnails/thumb_sherman_reality_check_2.webp" alt="Sherman The Real STORY | Reality Check" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" width="1024" height="576">
-            <div class="relative z-10 flex flex-col items-center justify-center gap-2">
-              <div class="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent-yellow transition-all duration-300 shadow-xl">
-                <svg class="w-6 h-6 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path></svg>
-              </div>
-            </div>
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-sky-400 font-bold uppercase tracking-wider">Thumbnail</span>
-          </div>
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono text-accent-yellow font-bold uppercase tracking-wider block mb-1">YOUTUBE THUMBNAIL</span>
-              <h3 class="text-lg md:text-xl font-bold text-white">Sherman The Real STORY | Reality Check</h3>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 font-semibold shrink-0"><span>View Artwork</span></span>
-          </div>
-        </article>
-      </div>
-      </div>
-      <!-- Action: Open Complete Grid Gallery -->
-      <div class="mt-14 flex flex-col items-center gap-3">
-        <button id="btn-more-work" class="btn-motion inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#16181d] text-accent-yellow font-bold text-sm border border-accent-yellow/40 hover:border-accent-yellow hover:bg-accent-yellow hover:text-black transition-all duration-300 shadow-lg hover:shadow-xl">
-          <span id="btn-more-text">More Video Edits</span>
-          <svg class="w-4 h-4 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-        </button>
-      </div>
-    </section>
-    <!-- END: SelectedWorkSection -->
-    <!-- BEGIN: AboutSection -->
-    <section class="py-16 md:py-24 border-t border-white/5 reveal-item" data-purpose="about-me" id="about">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        
-        <!-- Left Column: Executive Portrait Card & Bio Meta -->
-        <div class="lg:col-span-5 flex flex-col gap-6">
-          <div class="card-motion relative rounded-2xl bg-[#16181d] border border-white/10 overflow-hidden shadow-2xl p-3 group hover:border-accent-yellow/30">
-            <!-- Portrait Image with Ambient Glow & Badges -->
-            <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-[#111317]">
-              <img alt="Sikder - Video Editor &amp; Thumbnail Designer" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-[1.03]" src="assets/profile/sikder-rakibul-islam-editorial.webp" loading="lazy" decoding="async" width="1254" height="1254" onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuBBvSADmder4O67NDE_oSL-EMEucgKwa3A-E3TPdTVzUBY2KOqrOJoGpxqZNO59QrLbe3lxSwzCC__cafky6-imGPkmJC6RdKfl9mct31aZINbOcYmU78QapOgC0_5U-IsSGvlqVNwYPZ5WZJ29W8O03Resi3r5Ua_3CvkhXCMxnf_sh34lHN_6hXtxZ1EP6MrOynWmV_DTxznCEM18mxhX1WtHDgm-b6putkEJxHmqH_tQTqXnTkps'"/>
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c0e]/90 via-transparent to-transparent pointer-events-none"></div>
-              <!-- Profile Lower Overlay Card Info -->
-              <div class="absolute bottom-4 left-4 right-4 z-10">
-                <div class="p-4 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 shadow-2xl flex flex-col gap-1.5 group-hover:border-accent-yellow/20 transition-colors">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                      <h3 class="text-lg font-extrabold text-white tracking-tight leading-none">Sikder</h3>
-                      <span class="w-1.5 h-1.5 rounded-full bg-accent-yellow animate-pulse shrink-0"></span>
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium text-emerald-400 bg-emerald-400/10 border border-emerald-400/30 whitespace-nowrap">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>Available for Projects
-                    </span>
-                  </div>
-                  <div class="flex items-center justify-between text-xs text-gray-400">
-                    <p class="text-xs font-medium text-gray-300 tracking-wide">Video Editor &amp; Visual Storyteller</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Metadata Stats Grid -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-4 rounded-xl bg-[#121418] border border-white/5 hover:border-white/15 transition-colors">
-              <span class="text-[10px] font-mono uppercase text-gray-500 block mb-1 tracking-wider font-semibold">EXPERIENCE</span>
-              <span class="text-base sm:text-lg font-extrabold text-white tracking-tight flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 fill-current text-[#FF0000] shrink-0" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
-                Creator &amp; Editor
-              </span>
-              <p class="text-xs text-gray-400 mt-0.5 truncate">YouTube &amp; Post-Production</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#121418] border border-white/5 hover:border-white/15 transition-colors">
-              <span class="text-[10px] font-mono uppercase text-gray-500 block mb-1 tracking-wider font-semibold">LOCATION</span>
-              <span class="text-base sm:text-lg font-extrabold text-white tracking-tight">Guwahati, Assam</span>
-              <p class="text-xs text-gray-400 mt-0.5">Available Worldwide (Remote)</p>
-            </div>
-          </div>
-        </div>
-        <!-- Right Column: Story, Creative Suite, Academic Credentials, Disciplines -->
-        <div class="lg:col-span-7 space-y-9 text-gray-300">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-mono uppercase tracking-widest text-accent-yellow font-bold">// ABOUT SIKDER</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
-              Crafting stories that retain.<br/>
-              Designing visuals that <span class="text-accent-yellow inline-block animate-glow-text">convert</span>.
-            </h3>
-            <p class="text-sm sm:text-base text-gray-300 leading-relaxed font-normal pt-1">
-              I enjoy transforming raw ideas into high-retention stories and designing click-worthy thumbnails that genuinely connect with audiences and keep viewers hooked from the first second.
-            </p>
-          </div>
-          <!-- Creative Software Suite -->
-          <div class="pt-2">
-            <span class="text-xs font-mono text-gray-400 block mb-3 uppercase tracking-wider font-semibold">PRIMARY CREATIVE SUITE</span>
-            <div class="flex flex-wrap items-center gap-2.5 select-none">
-              <div class="software-grid grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
-                <!-- Premiere Pro -->
-                <div class="btn-motion flex items-center gap-3 p-3 rounded-xl bg-[#16181d] border border-[#9999FF]/40 shadow-[0_0_12px_rgba(153,153,255,0.25)] hover:border-[#9999FF] hover:shadow-[0_0_18px_rgba(153,153,255,0.45)] transition-all group cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#000080] to-[#00005b] border border-[#9999FF]/50 flex items-center justify-center text-[#9999FF] font-black text-base shrink-0 shadow-[0_0_12px_rgba(153,153,255,0.5)] transition-transform">Pr</div>
-                  <div class="flex flex-col min-w-0">
-                    <span class="text-sm font-bold text-white tracking-tight group-hover:text-[#9999FF] transition-colors truncate">Premiere Pro</span>
-                  </div>
-                </div>
-                <!-- After Effects -->
-                <div class="btn-motion flex items-center gap-3 p-3 rounded-xl bg-[#16181d] border border-[#cf96fd]/40 shadow-[0_0_12px_rgba(207,150,253,0.25)] hover:border-[#cf96fd] hover:shadow-[0_0_18px_rgba(207,150,253,0.45)] transition-all group cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#2d0047] to-[#16002b] border border-[#cf96fd]/50 flex items-center justify-center text-[#cf96fd] font-black text-base shrink-0 shadow-[0_0_12px_rgba(207,150,253,0.5)] transition-transform">Ae</div>
-                  <div class="flex flex-col min-w-0">
-                    <span class="text-sm font-bold text-white tracking-tight group-hover:text-[#cf96fd] transition-colors truncate">After Effects</span>
-                  </div>
-                </div>
-                <!-- Photoshop -->
-                <div class="btn-motion flex items-center gap-3 p-3 rounded-xl bg-[#16181d] border border-[#31A8FF]/40 shadow-[0_0_12px_rgba(49,168,255,0.25)] hover:border-[#31A8FF] hover:shadow-[0_0_18px_rgba(49,168,255,0.45)] transition-all group cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#001d3d] to-[#000c1a] border border-[#31A8FF]/50 flex items-center justify-center text-[#31A8FF] font-black text-base shrink-0 shadow-[0_0_12px_rgba(49,168,255,0.5)] transition-transform">Ps</div>
-                  <div class="flex flex-col min-w-0">
-                    <span class="text-sm font-bold text-white tracking-tight group-hover:text-[#31A8FF] transition-colors truncate">Photoshop</span>
-                  </div>
-                </div>
-                <!-- Illustrator -->
-                <div class="btn-motion flex items-center gap-3 p-3 rounded-xl bg-[#16181d] border border-[#FF9A00]/40 shadow-[0_0_12px_rgba(255,154,0,0.25)] hover:border-[#FF9A00] hover:shadow-[0_0_18px_rgba(255,154,0,0.45)] transition-all group cursor-pointer">
-                  <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#331b00] to-[#1a0d00] border border-[#FF9A00]/50 flex items-center justify-center text-[#FF9A00] font-black text-base shrink-0 shadow-[0_0_12px_rgba(255,154,0,0.5)] transition-transform">Ai</div>
-                  <div class="flex flex-col min-w-0">
-                    <span class="text-sm font-bold text-white tracking-tight group-hover:text-[#FF9A00] transition-colors truncate">Illustrator</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Academic & Education Credentials Block -->
-          <div class="p-5 rounded-2xl bg-[#121418] border border-white/10 shadow-lg space-y-4 hover:border-white/20 transition-all">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-accent-yellow inline-block animate-pulse"></span>
-                <span class="text-xs font-mono uppercase tracking-wider font-bold text-gray-300">ACADEMIC &amp; EDUCATION</span>
-              </div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium text-accent-yellow bg-accent-yellow/10 border border-accent-yellow/30 whitespace-nowrap">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-yellow animate-pulse shrink-0"></span>Pursuing · Sem 5
-              </span>
-            </div>
-            <div>
-              <h4 class="text-base font-bold text-white tracking-tight">Bachelor of Vocation in Multimedia and Animation</h4>
-              <p class="text-xs font-mono text-accent-yellow font-medium mt-0.5 tracking-wide">Bharathiar University (2024 – 2027)</p>
-              <p class="text-xs text-gray-400 mt-2 leading-relaxed">
-                Currently pursuing (5th Semester Undergraduate) · Focusing on post-production workflows, high-retention video storytelling, and motion design.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <a href="assets/resume/Sikder_Rakibul_Islam_Resume.pdf" download="Sikder_Rakibul_Islam_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-motion inline-flex w-fit items-center gap-2 rounded-full border border-accent-yellow/40 bg-[#16181d] px-4 py-2 text-xs font-bold text-accent-yellow transition hover:border-accent-yellow hover:bg-accent-yellow hover:text-black">
-                Download Resume
-                <svg class="h-3.5 w-3.5 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4m-5 7v2a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-2"></path></svg>
-              </a>
-            </div>
-          </div>
-          <!-- Service Breakdown Cards -->
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div class="p-4 rounded-xl bg-[#121418] border border-white/5 hover:border-white/15 transition-colors">
-              <span class="text-[10px] font-mono uppercase text-gray-500 block mb-1 tracking-wider font-semibold">SERVICE</span>
-              <span class="text-base sm:text-lg font-extrabold text-white tracking-tight flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 fill-current text-accent-yellow shrink-0" viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zm-6.5 12.5v-5l4.5 2.5-4.5 2.5z"></path></svg>
-                Full Edits
-              </span>
-              <p class="text-xs text-gray-400 mt-0.5 truncate">Short-form Reels, Shorts &amp; long-form YouTube cuts</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#121418] border border-white/5 hover:border-white/15 transition-colors">
-              <span class="text-[10px] font-mono uppercase text-gray-500 block mb-1 tracking-wider font-semibold">DELIVERABLE</span>
-              <span class="text-base sm:text-lg font-extrabold text-white tracking-tight flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 fill-current text-accent-yellow shrink-0" viewBox="0 0 24 24"><path d="M21 3H3C1.9 3 1 3.9 1 5v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H4c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h16c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1zm-8.5-4.5l-2.5 3.01L7.25 15l-3.25 4h16l-5.5-7.5z"></path><circle cx="8.5" cy="9.5" r="1.5"></circle></svg>
-                Thumbnail Design
-              </span>
-              <p class="text-xs text-gray-400 mt-0.5 truncate">High-CTR clickable cover art &amp; titles</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- END: AboutSection -->
-    <!-- BEGIN: ContactSection -->
-    <section class="py-16 md:py-24 border-t border-white/5 reveal-item" data-purpose="contact-cta" id="contact">
-      <div class="max-w-2xl">
-        <span class="text-xs uppercase tracking-widest font-semibold text-gray-500 mb-3 block">CONTACT</span>
-        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-8">
-          Need the cut &amp; the click?<br/>Let's make videos <span class="text-accent-yellow inline-block animate-glow-text">that convert.</span>
-        </h2>
-        
-        <!-- Action / Email Anchor Group -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 text-sm">
-          <a class="btn-motion inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-accent-yellow text-black font-extrabold tracking-tight hover:bg-accent-yellowHover transition duration-200 shadow-lg shadow-accent-yellow/20 hover:shadow-accent-yellow/40" href="mailto:sikderrakibulislam@gmail.com">
-            sikderrakibulislam@gmail.com
-          </a>
-          <span class="text-gray-400 text-sm">
-            From raw footage to high-CTR thumbnails — send your footage, script, or channel link and let's get started.
-          </span>
-        </div>
-      </div>
-    </section>
-    <!-- END: ContactSection -->
-  </main>
-  <!-- END: MainContent -->
-  <!-- BEGIN: MainFooter -->
-  <footer class="border-t border-white/5 py-12 mt-12 relative z-10" data-purpose="site-footer">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
-      <p>© 2026 Sikder</p>
-      
-      <div class="flex items-center flex-wrap gap-2">
-        <a class="btn-motion inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#16181d] text-gray-300 font-semibold text-xs border border-white/10 hover:border-red-500/50 hover:text-white hover:bg-[#1f2229] transition duration-200" href="https://youtube.com/@sikder_in" rel="noopener noreferrer" target="_blank">
-          <svg class="w-3.5 h-3.5 fill-current text-[#FF0000]" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
-          YouTube
-        </a>
-        <a class="btn-motion inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#16181d] text-gray-300 font-semibold text-xs border border-white/10 hover:border-pink-500/50 hover:text-white hover:bg-[#1f2229] transition duration-200" href="https://www.instagram.com/sikder.in/" rel="noopener noreferrer" target="_blank">
-          <svg class="w-3.5 h-3.5 fill-current text-[#E4405F]" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
-          Instagram
-        </a>
-        <a class="btn-motion inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#16181d] text-gray-300 font-semibold text-xs border border-white/10 hover:border-blue-500/50 hover:text-white hover:bg-[#1f2229] transition duration-200" href="https://www.linkedin.com/in/sikder-in" rel="noopener noreferrer" target="_blank">
-          <svg class="w-3.5 h-3.5 fill-current text-[#0A66C2]" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
-          LinkedIn
-        </a>
-        <a class="btn-motion inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#16181d] text-gray-300 font-semibold text-xs border border-white/10 hover:border-red-400/50 hover:text-white hover:bg-[#1f2229] transition duration-200" href="mailto:sikderrakibulislam@gmail.com">
-          <svg class="w-3.5 h-3.5 fill-current text-[#EA4335]" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
-          Mail
-        </a>
-      </div>
-    </div>
-  </footer>
-  <!-- END: MainFooter -->
-  <!-- BEGIN: Project Lightbox Dialog Modal -->
-  <dialog class="rounded-2xl bg-[#111317] border border-white/15 text-white max-w-3xl w-full p-0 shadow-2xl overflow-hidden backdrop:bg-black/80" id="project-dialog">
-    <div class="project-dialog-header flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-[#16181d]">
-      <div class="project-dialog-heading flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-accent-yellow animate-pulse"></span>
-        <span class="text-xs font-mono font-bold tracking-wider text-accent-yellow uppercase" id="dialog-kicker">PROJECT</span>
-      </div>
-      <button class="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition" id="dialog-close" type="button" aria-label="Close modal">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-      </button>
-    </div>
-    <!-- Media Area: Video or Image -->
-    <div class="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
-      <iframe class="w-full h-full border-0" id="dialog-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen hidden></iframe>
-      <img class="w-full h-full object-contain" id="dialog-img" src="" alt="Project Artwork" hidden>
-    </div>
-    <!-- Details Info Bar -->
-    <div class="project-dialog-details p-6 space-y-3 bg-[#111317]">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <h3 class="text-xl font-extrabold text-white tracking-tight" id="dialog-title">Project Title</h3>
-        <a class="btn-motion inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-accent-yellow text-black font-bold text-xs hover:bg-accent-yellowHover transition shadow" id="dialog-external-link" href="#" target="_blank" rel="noopener noreferrer">
-          <span>Watch on YouTube</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-        </a>
-      </div>
-      <p class="text-sm text-gray-300 leading-relaxed" id="dialog-desc"></p>
-      <div class="pt-2 flex flex-wrap items-center gap-2 text-xs font-mono text-gray-400 border-t border-white/5">
-        <span class="text-accent-yellow" id="dialog-role"></span>
-        <span class="text-gray-600">·</span>
-        <span id="dialog-tools"></span>
-      </div>
-    </div>
-  </dialog>
-  <!-- END: Project Lightbox Dialog Modal -->
-  <!-- BEGIN: All Work Grid Modal -->
-  <dialog class="rounded-2xl bg-[#111317] border border-white/15 text-white max-w-5xl w-[94vw] max-h-[90vh] p-0 shadow-2xl overflow-hidden backdrop:bg-black/85" id="grid-modal">
-    <div class="grid-modal-header flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#16181d] shrink-0">
-      <div class="grid-modal-title-group flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-accent-yellow animate-pulse"></span>
-        <div>
-          <h3 class="text-lg md:text-xl font-extrabold text-white tracking-tight" id="grid-modal-title">All Videos</h3>
-          <p class="text-xs text-gray-400">Complete portfolio showcase in full grid</p>
-        </div>
-      </div>
-      
-      <!-- Filter Switcher Inside Modal -->
-      <div class="grid-modal-actions flex items-center gap-3">
-        <div class="flex items-center p-1 rounded-full bg-[#0d0e11] border border-white/10 shrink-0 select-none">
-          <button id="modal-filter-video" class="px-3.5 py-1.5 rounded-full bg-accent-yellow text-black font-bold text-xs tracking-wide transition shadow-sm">
-            Videos (3)
-          </button>
-          <button id="modal-filter-thumb" class="px-3.5 py-1.5 rounded-full text-gray-400 font-medium text-xs tracking-wide hover:text-white transition">
-            Thumbnails (8)
-          </button>
-        </div>
-        
-        <button id="grid-modal-close" class="text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" type="button" aria-label="Close modal">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
-      </div>
-    </div>
-    <!-- Modal Grid Container -->
-    <div class="p-6 md:p-8 overflow-y-auto max-h-[75vh] bg-[#0c0d10]">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="modal-grid-container">
-        <!-- Dynamically populated -->
-      </div>
-    </div>
-  </dialog>
-  <!-- END: All Work Grid Modal -->
-  <!-- BEGIN: Interactive Motion & Scroll Observers -->
-  <script>
-    (function() {
-      try {
-        // Reveal sections as they enter view and pause decorative motion offscreen.
-        var revealItems = document.querySelectorAll('.reveal-item');
-        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if ('IntersectionObserver' in window && !reduceMotion) {
-          var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-              if (entry.isIntersecting) entry.target.classList.add('revealed');
-              entry.target.querySelectorAll('.animate-glow-text, .playhead-glow, .waveform-bar').forEach(function(el) {
-                el.classList.toggle('motion-paused', !entry.isIntersecting);
-              });
-            });
-          }, {
-            threshold: 0.08,
-            rootMargin: '0px 0px -40px 0px'
-          });
-          revealItems.forEach(function(el, index) {
-            el.style.transitionDelay = Math.min(index * 0.08, 0.3) + 's';
-            el.querySelectorAll('.animate-glow-text, .playhead-glow, .waveform-bar').forEach(function(motion) {
-              motion.classList.add('motion-paused');
-            });
-            observer.observe(el);
-          });
-        } else {
-          revealItems.forEach(function(el) { el.classList.add('revealed'); });
-        }
-        // 3. Work Filters Functionality
-        var filterButtons = document.querySelectorAll('.filter-btn');
-        var projectCards = document.querySelectorAll('#work-feed .project-card');
-        var btnMoreWork = document.getElementById('btn-more-work');
-        var btnMoreText = document.getElementById('btn-more-text');
-        var gridModal = document.getElementById('grid-modal');
-        var gridModalTitle = document.getElementById('grid-modal-title');
-        var gridModalClose = document.getElementById('grid-modal-close');
-        var modalFilterVideo = document.getElementById('modal-filter-video');
-        var modalFilterThumb = document.getElementById('modal-filter-thumb');
-        var modalGridContainer = document.getElementById('modal-grid-container');
-        var currentFilter = 'video';
-        var workFeed = document.getElementById('work-feed');
-        var workCarouselShell = document.getElementById('work-carousel-shell');
-        var maxWorkScroll = 0;
-        function updateWorkCarouselCue() {
-          if (!workFeed || !workCarouselShell) return;
-          workCarouselShell.classList.toggle('is-at-end', maxWorkScroll <= 1 || workFeed.scrollLeft <= -maxWorkScroll + 2);
-        }
-        function measureWorkCarousel() {
-          if (!workFeed) return;
-          maxWorkScroll = Math.max(0, workFeed.scrollWidth - workFeed.clientWidth);
-          updateWorkCarouselCue();
-        }
-        // Mouse wheel horizontal scrolling when hovering over cards
-        if (workFeed) {
-          workFeed.addEventListener("wheel", function(e) {
-            if (e.deltaY !== 0) {
-              if (maxWorkScroll > 0) {
-                var canScrollForward = e.deltaY > 0 && workFeed.scrollLeft > -maxWorkScroll + 1;
-                var canScrollBackward = e.deltaY < 0 && workFeed.scrollLeft < -1;
-                if (canScrollForward || canScrollBackward) {
-                  e.preventDefault();
-                  workFeed.scrollBy({
-                    left: -e.deltaY * 1.5,
-                    behavior: "auto"
-                  });
-                }
-              }
-            }
-          }, { passive: false });
-          workFeed.addEventListener('scroll', updateWorkCarouselCue, { passive: true });
-          window.addEventListener('resize', measureWorkCarousel, { passive: true });
-        }
-        function applyFilter(filter) {
-          currentFilter = filter;
-          if (workFeed) { workFeed.scrollLeft = 0; }
-          filterButtons.forEach(function(b) {
-            if (b.getAttribute('data-filter') === filter) {
-              b.classList.add('bg-accent-yellow', 'text-black', 'font-bold');
-              b.classList.remove('text-gray-400', 'font-medium');
-            } else {
-              b.classList.remove('bg-accent-yellow', 'text-black', 'font-bold');
-              b.classList.add('text-gray-400', 'font-medium');
-            }
-          });
-          projectCards.forEach(function(card) {
-            card.style.display = (card.getAttribute('data-type') === filter) ? '' : 'none';
-          });
-          if (btnMoreText) {
-            btnMoreText.textContent = (filter === 'video') ? 'More Video Edits' : 'More Thumbnails';
-          }
-          measureWorkCarousel();
-        }
-        filterButtons.forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            applyFilter(btn.getAttribute('data-filter'));
-          });
-        });
-        applyFilter('video');
-        // 4. Modal Lightbox
-        var dialog = document.getElementById('project-dialog');
-        var dialogClose = document.getElementById('dialog-close');
-        var dialogKicker = document.getElementById('dialog-kicker');
-        var dialogTitle = document.getElementById('dialog-title');
-        var dialogDesc = document.getElementById('dialog-desc');
-        var dialogRole = document.getElementById('dialog-role');
-        var dialogTools = document.getElementById('dialog-tools');
-        var dialogIframe = document.getElementById('dialog-iframe');
-        var dialogImg = document.getElementById('dialog-img');
-        var dialogExtLink = document.getElementById('dialog-external-link');
-        function extractYouTubeId(url) {
-          if (!url) return null;
-          var regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-          var match = url.match(regExp);
-          return (match && match[2].length === 11) ? match[2] : null;
-        }
-        function openProjectDetails(card) {
-          var type = card.getAttribute('data-type');
-          if (dialog) dialog.classList.toggle('thumbnail-lightbox', type === 'thumb');
-          var title = card.getAttribute('data-title');
-          var category = card.getAttribute('data-category');
-          var desc = card.getAttribute('data-desc');
-          var role = card.getAttribute('data-role');
-          var tools = card.getAttribute('data-tools');
-          var image = card.getAttribute('data-image');
-          var videoUrl = card.getAttribute('data-video-url');
-          if (dialogKicker) dialogKicker.textContent = category || 'PROJECT';
-          if (dialogTitle) dialogTitle.textContent = title || '';
-          if (dialogDesc) dialogDesc.textContent = desc || '';
-          if (dialogRole) dialogRole.textContent = role ? 'Role: ' + role : '';
-          if (dialogTools) dialogTools.textContent = tools ? 'Tools: ' + tools : '';
-          if (type === 'video' && videoUrl) {
-            var videoId = extractYouTubeId(videoUrl);
-            if (dialogIframe) {
-              dialogIframe.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&rel=0';
-              dialogIframe.hidden = false;
-            }
-            if (dialogImg) dialogImg.hidden = true;
-            if (dialogExtLink) {
-              dialogExtLink.href = videoUrl;
-              dialogExtLink.hidden = false;
-              var span = dialogExtLink.querySelector('span');
-              if (span) span.textContent = 'Watch on YouTube';
-            }
-          } else {
-            if (dialogIframe) { dialogIframe.src = ''; dialogIframe.hidden = true; }
-            if (dialogImg) { dialogImg.src = image; dialogImg.hidden = false; }
-            if (dialogExtLink) {
-              dialogExtLink.href = image;
-              dialogExtLink.hidden = false;
-              var span2 = dialogExtLink.querySelector('span');
-              if (span2) span2.textContent = 'Open Full Artwork';
-            }
-          }
-          if (dialog && typeof dialog.showModal === 'function') {
-            dialog.showModal();
-          }
-        }
-        projectCards.forEach(function(card) {
-          card.addEventListener('click', function() { openProjectDetails(card); });
-        });
-        function closeDialog() {
-          if (dialogIframe) dialogIframe.src = '';
-          if (dialog) dialog.close();
-        }
-        if (dialogClose) {
-          dialogClose.addEventListener('click', closeDialog);
-        }
-        if (dialog) {
-          dialog.addEventListener('click', function(e) {
-            var rect = dialog.getBoundingClientRect();
-            if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
-              closeDialog();
-            }
-          });
-        }
-        // 5. Grid Showcase Modal
-        function populateModalGrid(filter) {
-          if (!modalGridContainer) return;
-          modalGridContainer.innerHTML = '';
-          if (filter === 'video') {
-            if (modalFilterVideo) { modalFilterVideo.classList.add('bg-accent-yellow','text-black','font-bold'); modalFilterVideo.classList.remove('text-gray-400','font-medium'); }
-            if (modalFilterThumb) { modalFilterThumb.classList.remove('bg-accent-yellow','text-black','font-bold'); modalFilterThumb.classList.add('text-gray-400','font-medium'); }
-            if (gridModalTitle) gridModalTitle.textContent = 'All Videos (3)';
-          } else {
-            if (modalFilterThumb) { modalFilterThumb.classList.add('bg-accent-yellow','text-black','font-bold'); modalFilterThumb.classList.remove('text-gray-400','font-medium'); }
-            if (modalFilterVideo) { modalFilterVideo.classList.remove('bg-accent-yellow','text-black','font-bold'); modalFilterVideo.classList.add('text-gray-400','font-medium'); }
-            if (gridModalTitle) gridModalTitle.textContent = 'All Thumbnails (8)';
-          }
-          projectCards.forEach(function(card) {
-            if (card.getAttribute('data-type') === filter) {
-              var clone = card.cloneNode(true);
-              clone.style.display = '';
-              clone.className = 'project-card group cursor-pointer w-full';
-              clone.addEventListener('click', function() { openProjectDetails(clone); });
-              modalGridContainer.appendChild(clone);
-            }
-          });
-        }
-        if (btnMoreWork) {
-          btnMoreWork.addEventListener('click', function() {
-            populateModalGrid(currentFilter);
-            if (gridModal && typeof gridModal.showModal === 'function') { gridModal.showModal(); }
-          });
-        }
-        if (modalFilterVideo) { modalFilterVideo.addEventListener('click', function() { populateModalGrid('video'); }); }
-        if (modalFilterThumb) { modalFilterThumb.addEventListener('click', function() { populateModalGrid('thumb'); }); }
-        if (gridModalClose) { gridModalClose.addEventListener('click', function() { gridModal.close(); }); }
-        if (gridModal) {
-          gridModal.addEventListener('click', function(e) {
-            var rect = gridModal.getBoundingClientRect();
-            if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
-              gridModal.close();
-            }
-          });
-        }
-      } catch (err) {
-        console.error('Portfolio script error:', err);
-        document.querySelectorAll('.motion-paused').forEach(function(el) { el.classList.remove('motion-paused'); });
-        var items = document.querySelectorAll('.reveal-item');
-        for (var i = 0; i < items.length; i++) { items[i].classList.add('revealed'); }
-      }
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('reduced');
+      // Safety net: never leave content hidden if the scripts fail to load.
+      setTimeout(function () { if (!window.__siteReady) r.classList.remove('js'); }, 3500);
     })();
   </script>
-  <!-- END: Interactive Motion & Scroll Observers -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to work</a>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="Sikder — home">SIKDER<span>.</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--line btn--sm header-resume" href="assets/resume/Sikder_Rakibul_Islam_Resume.pdf" download="Sikder_Rakibul_Islam_Resume.pdf">Resume</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-screen menu (mobile) -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-links" aria-label="Mobile">
+      <a href="#work"><small>01</small>Work</a>
+      <a href="#services"><small>02</small>Services</a>
+      <a href="#about"><small>03</small>About</a>
+      <a href="#contact"><small>04</small>Contact</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="mailto:sikderrakibulislam@gmail.com">sikderrakibulislam@gmail.com</a>
+      <a href="assets/resume/Sikder_Rakibul_Islam_Resume.pdf" download="Sikder_Rakibul_Islam_Resume.pdf">Download resume ↓</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow hero-eyebrow" data-hero><i class="dot"></i>Video editor &amp; thumbnail designer<span class="eyebrow-sep">/</span><span class="eyebrow-dim">Guwahati, India</span></p>
+        <h1 class="display" aria-label="I cut the video. I design the click.">
+          <span class="line" aria-hidden="true"><span>I cut the video.</span></span>
+          <span class="line" aria-hidden="true"><span>I design <em>the click.</em></span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="lead" data-hero>I turn raw footage into videos people finish, and design the frame that makes them press play.</p>
+          <div class="hero-cta" data-hero>
+            <a class="btn btn--solid" href="#work" data-magnetic><span>See the work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--line" href="#contact" data-magnetic><span>Start a project</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="marquee" id="marquee" aria-hidden="true" data-hero></div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal><i class="dot"></i>What I do</p>
+          <h2 class="title" data-lines>
+            <span class="line"><span>Built for retention.</span></span>
+            <span class="line"><span><em>Designed for the click.</em></span></span>
+          </h2>
+        </header>
+
+        <div class="services">
+          <article class="service" data-reveal>
+            <div class="service-media">
+              <img src="assets/design/voyager-thumbnail-2.webp" alt="" loading="lazy" decoding="async" width="1920" height="1080" data-parallax>
+              <span class="service-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <div class="service-body">
+              <span class="service-num">01</span>
+              <h3>Video editing</h3>
+              <p>Long-form YouTube documentaries, Shorts and Reels — cut for pace, clarity and watch time.</p>
+              <ul class="ticks">
+                <li>Story structure &amp; pacing</li>
+                <li>Motion graphics &amp; data visuals</li>
+                <li>Archival research &amp; b-roll</li>
+                <li>Sound design &amp; mix</li>
+              </ul>
+              <div class="chips"><span>Premiere Pro</span><span>After Effects</span></div>
+            </div>
+          </article>
+
+          <article class="service" data-reveal>
+            <div class="service-media service-media--fan">
+              <img src="assets/thumbnails/thumb_reality_of_yogi.webp" alt="" loading="lazy" decoding="async" width="1024" height="576">
+              <img src="assets/thumbnails/thumb_no_jobs.webp" alt="" loading="lazy" decoding="async" width="1024" height="576">
+              <img src="assets/thumbnails/thumb_farthest_human_object.webp" alt="" loading="lazy" decoding="async" width="1024" height="576">
+            </div>
+            <div class="service-body">
+              <span class="service-num">02</span>
+              <h3>Thumbnail design</h3>
+              <p>The single frame that decides whether the video gets watched — composed to read in a split second on a phone.</p>
+              <ul class="ticks">
+                <li>Concept &amp; composition</li>
+                <li>Portrait cut-outs &amp; retouching</li>
+                <li>Bold, legible typography</li>
+                <li>Variants for A/B testing</li>
+              </ul>
+              <div class="chips"><span>Photoshop</span><span>Illustrator</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section section--work" id="work">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><i class="dot"></i>Selected work</p>
+            <h2 class="title" data-lines>
+              <span class="line"><span>Recent <em>cuts &amp; covers.</em></span></span>
+            </h2>
+          </div>
+          <div class="work-controls" data-reveal>
+            <div class="tabs" role="tablist" aria-label="Work type">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="video">Video edits <sup id="count-video"></sup></button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-filter="thumb">Thumbnails <sup id="count-thumb"></sup></button>
+              <span class="tabs-pill" aria-hidden="true"></span>
+            </div>
+          </div>
+        </header>
+      </div>
+
+      <div class="slider" id="slider" data-reveal>
+        <ul class="track" id="track" aria-live="polite"></ul>
+      </div>
+
+      <div class="container">
+        <div class="slider-foot" data-reveal>
+          <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+          <div class="slider-actions">
+            <button class="view-toggle" id="view-toggle" type="button" aria-pressed="false">View all</button>
+            <div class="arrows">
+              <button class="arrow" id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button class="arrow" id="next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="noscript">Enable JavaScript to browse the work, or visit <a href="https://youtube.com/@sikder_in">youtube.com/@sikder_in</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container about">
+        <figure class="about-photo" data-reveal>
+          <img src="assets/profile/sikder-rakibul-islam-editorial.webp" alt="Portrait of Sikder Rakibul Islam" loading="lazy" decoding="async" width="1254" height="1254" data-parallax>
+          <figcaption><i class="dot dot--green"></i>Available for projects</figcaption>
+        </figure>
+
+        <div class="about-body">
+          <p class="eyebrow" data-reveal><i class="dot"></i>About</p>
+          <h2 class="title title--sm" data-lines>
+            <span class="line"><span>Stories that hold attention.</span></span>
+            <span class="line"><span>Frames that <em>earn the click.</em></span></span>
+          </h2>
+          <p class="about-text" data-reveal>I'm Sikder, a video editor and thumbnail designer from Guwahati. I enjoy turning raw ideas into stories that keep viewers watching, and designing thumbnails that connect with an audience from the first second.</p>
+
+          <dl class="facts">
+            <div data-reveal><dt>Based in</dt><dd>Guwahati, Assam <span>Working remotely, worldwide</span></dd></div>
+            <div data-reveal><dt>Focus</dt><dd>YouTube long-form, Shorts &amp; Reels <span>Editing, motion graphics, thumbnails</span></dd></div>
+            <div data-reveal><dt>Education</dt><dd>B.Voc, Multimedia &amp; Animation <span>Bharathiar University, 2024 – 2027</span></dd></div>
+            <div data-reveal><dt>Toolkit</dt><dd>Premiere Pro, After Effects <span>Photoshop, Illustrator</span></dd></div>
+          </dl>
+
+          <div data-reveal>
+            <a class="btn btn--line" href="assets/resume/Sikder_Rakibul_Islam_Resume.pdf" download="Sikder_Rakibul_Islam_Resume.pdf" data-magnetic><span>Download resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <p class="eyebrow" data-reveal><i class="dot"></i>Contact</p>
+        <h2 class="display display--contact" data-lines>
+          <span class="line"><span>Need the cut</span></span>
+          <span class="line"><span>and <em>the click?</em></span></span>
+        </h2>
+        <div class="contact-row">
+          <p class="lead" data-reveal>Send your footage, script or channel link and I'll get back to you with next steps.</p>
+          <div class="contact-actions" data-reveal>
+            <a class="mail" href="mailto:sikderrakibulislam@gmail.com" data-magnetic>
+              <span>sikderrakibulislam@gmail.com</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <button class="copy" id="copy-mail" type="button" data-mail="sikderrakibulislam@gmail.com">Copy email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Sikder Rakibul Islam</p>
+      <nav class="socials" aria-label="Social">
+        <a href="https://youtube.com/@sikder_in" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.instagram.com/sikder.in/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/in/sikder-in" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+      <a class="to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Project details">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lb-scroll" id="lb-scroll" data-lenis-prevent>
+      <div class="lb-inner">
+        <div class="lb-media" id="lb-media">
+          <img id="lb-img" src="" alt="">
+          <div class="lb-frame" id="lb-frame"></div>
+        </div>
+        <div class="lb-info" id="lb-info">
+          <div>
+            <p class="lb-cat" id="lb-cat"></p>
+            <h3 id="lb-title"></h3>
+            <p class="lb-desc" id="lb-desc"></p>
+          </div>
+          <div class="lb-side">
+            <dl>
+              <div><dt>Role</dt><dd id="lb-role"></dd></div>
+              <div><dt>Tools</dt><dd id="lb-tools"></dd></div>
+            </dl>
+            <div class="lb-actions">
+              <a class="btn btn--solid btn--sm" id="lb-link" href="#" target="_blank" rel="noopener noreferrer"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <div class="arrows">
+                <button class="arrow" id="lb-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+                <span class="lb-count" id="lb-count"></span>
+                <button class="arrow" id="lb-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
-
