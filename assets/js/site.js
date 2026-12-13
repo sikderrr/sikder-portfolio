@@ -164,53 +164,61 @@
     }
     fan.innerHTML = thumbs.map(function (w) {
       return '<img data-pos="in" src="' + esc(w.image) + '" alt="" decoding="async" draggable="false">';
-    }).join("");
+    }).join("") + '<div class="fan-meta" aria-hidden="true"><span></span><i><b></b></i><span>' + pad(thumbs.length) + "</span></div>";
     var imgs = $$("img", fan);
+    var count = $(".fan-meta span", fan);
+    var bar = $(".fan-meta b", fan);
     var n = imgs.length;
     var current = 0;
+    var HOLD = 3600;
     // Resting poses. These must match the [data-pos] rules in site.css.
     var POSE = {
-      front: "translate(0%, -4%) rotate(0deg) scale(1)",
-      right: "translate(34%, 6%) rotate(9deg) scale(1)",
-      left: "translate(-34%, 6%) rotate(-9deg) scale(1)",
-      enter: "translate(72%, 12%) rotate(16deg) scale(0.9)",
-      exit: "translate(-72%, 12%) rotate(-16deg) scale(0.9)",
-      swing: "translate(-104%, 2%) rotate(-13deg) scale(0.96)"
+      front: { transform: "translate3d(0%, -3%, 0px) rotateY(0deg) rotate(0deg) scale(1.07)", filter: "brightness(1) saturate(1)" },
+      right: { transform: "translate3d(45%, 5%, -120px) rotateY(-14deg) rotate(4deg) scale(0.9)", filter: "brightness(0.5) saturate(0.8)" },
+      left: { transform: "translate3d(-45%, 5%, -120px) rotateY(14deg) rotate(-4deg) scale(0.9)", filter: "brightness(0.5) saturate(0.8)" },
+      enter: { transform: "translate3d(80%, 9%, -240px) rotateY(-30deg) rotate(7deg) scale(0.82)", filter: "brightness(0.4) saturate(0.8)", opacity: 0 },
+      exit: { transform: "translate3d(-80%, 9%, -240px) rotateY(30deg) rotate(-7deg) scale(0.82)", filter: "brightness(0.4) saturate(0.8)", opacity: 0 },
+      swing: { transform: "translate3d(-108%, 1%, -60px) rotateY(26deg) rotate(-9deg) scale(0.95)", filter: "brightness(0.72) saturate(0.9)" }
     };
-    var DUR = 1500;
-    var EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+    var DUR = 1700;
+    var EASE = "cubic-bezier(0.7, 0, 0.2, 1)";
     var HALF = "cubic-bezier(0.45, 0, 0.55, 1)";
+    function kf(pose, extra) {
+      var o = { transform: pose.transform, filter: pose.filter, opacity: pose.opacity === undefined ? 1 : pose.opacity };
+      for (var k in extra) o[k] = extra[k];
+      return o;
+    }
     function at(i) { return imgs[((i % n) + n) % n]; }
     function place() {
       imgs.forEach(function (img, i) {
         var rel = (i - current + n) % n;
         img.setAttribute("data-pos", rel === 0 ? "front" : rel === 1 ? "right" : rel === n - 1 ? "left" : rel === n - 2 ? "out" : "in");
       });
+      count.textContent = pad(current + 1);
+    }
+    function runBar() {
+      if (bar.animate) bar.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: HOLD, easing: "linear" });
     }
     place();
     if (reduced || !imgs[0].animate) return;
 
-    // One step of the shuffle. The right card comes forward while the front card swings clear
-    // to the left and tucks in underneath; they swap depth at the halfway point, when they
-    // no longer overlap, so nothing ever pops over anything else.
+    // One step of the shuffle. The right card comes forward into the light while the front card
+    // swings clear to the left and tucks in underneath; they swap depth at the halfway point,
+    // when they no longer overlap, so nothing ever pops over anything else.
     function step() {
       current = (current + 1) % n;
       var newFront = at(current), oldFront = at(current - 1), oldLeft = at(current - 2), newRight = at(current + 1);
       place();
-      // Old front card stays on top for the first half, then drops to the bottom of the stack.
+      runBar();
       oldFront.animate([{ zIndex: 4 }, { zIndex: 4, offset: 0.5 }, { zIndex: 1, offset: 0.5 }, { zIndex: 1 }], { duration: DUR });
-      newFront.animate([{ transform: POSE.right }, { transform: POSE.front }], { duration: DUR, easing: EASE });
-      oldFront.animate([
-        { transform: POSE.front, easing: HALF },
-        { transform: POSE.swing, offset: 0.5, easing: HALF },
-        { transform: POSE.left }
-      ], { duration: DUR });
-      oldLeft.animate([{ transform: POSE.left, opacity: 1 }, { transform: POSE.exit, opacity: 0 }], { duration: DUR * 0.7, easing: EASE });
-      newRight.animate([{ transform: POSE.enter, opacity: 0 }, { transform: POSE.right, opacity: 1 }], { duration: DUR, easing: EASE });
+      newFront.animate([kf(POSE.right), kf(POSE.front)], { duration: DUR, easing: EASE });
+      oldFront.animate([kf(POSE.front, { easing: HALF }), kf(POSE.swing, { offset: 0.5, easing: HALF }), kf(POSE.left)], { duration: DUR });
+      oldLeft.animate([kf(POSE.left), kf(POSE.exit)], { duration: DUR * 0.7, easing: EASE });
+      newRight.animate([kf(POSE.enter), kf(POSE.right)], { duration: DUR, easing: EASE, delay: DUR * 0.15, fill: "backwards" });
     }
 
     var timer = null;
-    function start() { if (!timer) timer = setInterval(step, 3400); }
+    function start() { if (!timer) { runBar(); timer = setInterval(step, HOLD); } }
     function stop() { clearInterval(timer); timer = null; }
     var inView = !("IntersectionObserver" in window);
     function sync() { if (inView && !document.hidden) start(); else stop(); }
