@@ -173,7 +173,7 @@
             (isVideo ? '<span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' : "") +
           "</span>" +
           '<span class="card-meta">' +
-            '<span><span class="card-title">' + esc(w.title) + '</span><span class="card-sub">' + esc(w.sub) + "</span></span>" +
+            '<span><span class="card-title">' + esc(w.title) + "</span></span>" +
             '<span class="card-num">' + pad(i + 1) + " / " + pad(list.length) + "</span>" +
           "</span>" +
         "</button></li>"
