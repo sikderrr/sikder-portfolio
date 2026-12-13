@@ -21,7 +21,6 @@
       title: "Voyager 1: Beyond Everything",
       sub: "Documentary · Space science",
       desc: "An interstellar documentary about humanity's farthest spacecraft. Rhythmic pacing, telemetry-style HUD graphics, restored archival footage and custom typography.",
-      role: "Lead editor, motion graphics, narrative sequencing",
       tools: "Premiere Pro, After Effects, Photoshop",
       image: "assets/design/voyager-thumbnail-2.webp",
       url: "https://www.youtube.com/watch?v=mZSs4lW9-n8"
@@ -31,7 +30,6 @@
       title: "Uttar Pradesh: Governance & Reality",
       sub: "Investigative documentary",
       desc: "A fast-paced investigative documentary on administration, infrastructure and policy in Uttar Pradesh, cut with tension and sharp editorial rhythm.",
-      role: "Timeline assembly, editorial pacing, archival curation",
       tools: "Premiere Pro, After Effects, Photoshop",
       image: "assets/design/uttar-pradesh-thumbnail.webp",
       url: "https://www.youtube.com/watch?v=Ukf5jY53J3Y"
@@ -41,7 +39,6 @@
       title: "India Needs Jobs: Economic Dilemma",
       sub: "Data-driven documentary",
       desc: "An analytical documentary that breaks down employment data and demographic pressure with custom animated charts and text call-outs.",
-      role: "Editing, data visualisation, motion infographics",
       tools: "Premiere Pro, After Effects, Photoshop",
       image: "assets/design/india-needs-jobs-thumbnail.webp",
       url: "https://www.youtube.com/watch?v=wc0twYCiIvw"
@@ -51,7 +48,6 @@
       title: "Why Nobody Talks About the Closest Black Hole to Us",
       sub: "Documentary · Space science",
       desc: "A space documentary about the closest known black hole to Earth and why it gets so little attention.",
-      role: "Video editing",
       tools: "Premiere Pro, After Effects",
       image: "assets/thumbnails/closest-black-hole.jpg",
       url: "https://www.youtube.com/watch?v=qT1RwhQDpsU"
@@ -61,7 +57,6 @@
       title: "Humanity's Farthest Journey",
       sub: "Voyager 1 · Variant A",
       desc: "Space documentary thumbnail with focused lighting on the spacecraft, cinematic dust and bold distressed type.",
-      role: "Composition, matte painting",
       tools: "Photoshop",
       image: "assets/thumbnails/thumb_farthest_human_object.webp"
     },
@@ -70,7 +65,6 @@
       title: "Humanity's Farthest Journey",
       sub: "Voyager 1 · Variant B",
       desc: "A deeper, more existential take on the same video, built around cosmic dust and a clear typographic hierarchy.",
-      role: "Composition, layout",
       tools: "Photoshop",
       image: "assets/thumbnails/thumb_beyond_everything.webp"
     },
@@ -79,7 +73,6 @@
       title: "Humanity's Farthest Journey",
       sub: "Voyager 1 · Variant C",
       desc: "A third direction for the Voyager 1 video, leading with the spacecraft's extraordinary distance from Earth.",
-      role: "Thumbnail design, composition",
       tools: "Photoshop",
       image: "assets/design/voyager-thumbnail-3.webp"
     },
@@ -88,7 +81,6 @@
       title: "The Reality of Yogi's Uttar Pradesh",
       sub: "Political documentary",
       desc: "Documentary portrait with high micro-contrast and provocative editorial framing.",
-      role: "Portrait composite, typography",
       tools: "Photoshop",
       image: "assets/thumbnails/thumb_reality_of_yogi.webp"
     },
@@ -97,7 +89,6 @@
       title: "Why Can't India Create Enough Jobs?",
       sub: "Economy · Variant A",
       desc: "High-impact thumbnail on India's job crisis with bold red type and emotional portraiture.",
-      role: "Thumbnail design, composition",
       tools: "Photoshop",
       image: "assets/thumbnails/thumb_no_jobs.webp"
     },
@@ -106,7 +97,6 @@
       title: "Why Can't India Create Enough Jobs?",
       sub: "Economy · Variant B",
       desc: "An alternate take using distressed red typography and a curtain-reveal composition.",
-      role: "Thumbnail design, portrait composite",
       tools: "Photoshop",
       image: "assets/thumbnails/thumb_unemployment_crisis.webp"
     },
@@ -115,7 +105,6 @@
       title: "Sherman: The Real Story",
       sub: "Reality Check · Variant A",
       desc: "Documentary thumbnail exploring the story behind the subject.",
-      role: "Thumbnail design, composition",
       tools: "Photoshop",
       image: "assets/thumbnails/thumb_sherman_reality_check_1.webp"
     },
@@ -124,7 +113,6 @@
       title: "Sherman: The Real Story",
       sub: "Reality Check · Variant B",
       desc: "An alternate thumbnail for the same documentary.",
-      role: "Thumbnail design, composition",
       tools: "Photoshop",
       image: "assets/thumbnails/thumb_sherman_reality_check_2.webp"
     }
@@ -466,7 +454,6 @@
     $("#lb-cat").textContent = w.type === "video" ? "Video edit" : "Thumbnail";
     $("#lb-title").textContent = w.title;
     $("#lb-desc").textContent = w.desc;
-    $("#lb-role").textContent = w.role;
     $("#lb-tools").textContent = w.tools;
     $("#lb-count").textContent = pad(i + 1) + " / " + pad(list.length);
     var link = $("#lb-link");
