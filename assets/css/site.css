@@ -400,29 +400,29 @@ em {
 .tool {
   display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px;
   border-radius: 14px; background: rgba(255, 255, 255, 0.03);
-  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  box-shadow: 0 0 22px -6px color-mix(in srgb, var(--c) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 26%, var(--line-2));
+  box-shadow: 0 0 20px -10px color-mix(in srgb, var(--c) 40%, transparent);
   font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
 }
-/* Live glow: a light travels around each card's border while the outer glow breathes. */
+/* Live glow, kept quiet: a soft highlight drifts slowly around each border and the glow barely breathes. */
 @property --tool-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.tool { position: relative; animation: tool-breathe 4.2s ease-in-out infinite; }
+.tool { position: relative; animation: tool-breathe 7s ease-in-out infinite; }
 .tool::before {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--tool-angle), transparent 0 58%, var(--c) 76%, #fff 86%, var(--c) 93%, transparent 100%);
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0.7;
+  background: conic-gradient(from var(--tool-angle), transparent 0 55%, color-mix(in srgb, var(--c) 75%, transparent) 82%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: tool-orbit 5s linear infinite;
+  animation: tool-orbit 11s linear infinite;
 }
-.tool:nth-child(2), .tool:nth-child(2)::before { animation-delay: -1.3s; }
-.tool:nth-child(3), .tool:nth-child(3)::before { animation-delay: -2.6s; }
-.tool:nth-child(4), .tool:nth-child(4)::before { animation-delay: -3.9s; }
+.tool:nth-child(2), .tool:nth-child(2)::before { animation-delay: -2.8s; }
+.tool:nth-child(3), .tool:nth-child(3)::before { animation-delay: -5.6s; }
+.tool:nth-child(4), .tool:nth-child(4)::before { animation-delay: -8.4s; }
 @keyframes tool-orbit { to { --tool-angle: 360deg; } }
 @keyframes tool-breathe {
-  0%, 100% { box-shadow: 0 0 20px -8px color-mix(in srgb, var(--c) 45%, transparent); }
-  50% { box-shadow: 0 0 34px -4px color-mix(in srgb, var(--c) 80%, transparent); }
+  0%, 100% { box-shadow: 0 0 18px -10px color-mix(in srgb, var(--c) 32%, transparent); }
+  50% { box-shadow: 0 0 22px -9px color-mix(in srgb, var(--c) 48%, transparent); }
 }
-.tool .app { width: 36px; height: 36px; border-radius: 9px; font-size: 15px; flex: none; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+.tool .app { width: 36px; height: 36px; border-radius: 9px; font-size: 15px; flex: none; }
 .facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .facts dd { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
 .facts dd span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
