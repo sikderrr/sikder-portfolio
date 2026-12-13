@@ -178,7 +178,7 @@
     var imgs = $$("img", fan);
     var n = imgs.length;
     var current = 0;
-    var HOLD = 3600;
+    var HOLD = 3200;
     // Resting poses. These must match the [data-pos] rules in site.css.
     var POSE = {
       front: { transform: "translate3d(0%, -3%, 0px) rotateY(0deg) rotate(0deg) scale(1.07)", filter: "brightness(1) saturate(1)" },

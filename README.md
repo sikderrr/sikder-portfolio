@@ -56,3 +56,7 @@ To update or add new projects, edit `portfolioData.projects` in `script.js`:
 2. In your repo, go to **Settings → Pages**.
 3. Under **Build and deployment**, select **Deploy from a branch**, set Branch to `main` (or `master`) and folder to `/ (root)`.
 4. Click **Save**. Your portfolio is live immediately!
+
+## Credits
+
+- Assam map outline in the About section: adapted (simplified) from "Map of Assam outline" by SlowPhoton, Wikimedia Commons, licensed CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Map_of_Assam_outline.svg
