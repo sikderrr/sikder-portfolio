@@ -417,10 +417,15 @@ em {
 .tool:nth-child(2), .tool:nth-child(2)::before { animation-delay: -2.8s; }
 .tool:nth-child(3), .tool:nth-child(3)::before { animation-delay: -5.6s; }
 .tool:nth-child(4), .tool:nth-child(4)::before { animation-delay: -8.4s; }
-/* Hover: only the border brightens to the app's colour. */
-.tool { transition: border-color 0.4s var(--ease); }
+/* Hover, as on the original site: a 2px lift, full-colour border, stronger glow, name in the app's colour. */
+.tool { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease, color 0.2s ease; }
 @media (hover: hover) {
-  .tool:hover { border-color: color-mix(in srgb, var(--c) 65%, transparent); }
+  .tool:hover {
+    animation: none; transform: translateY(-2px); color: var(--c);
+    border-color: var(--c);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+  .tool:active { transform: translateY(0); }
 }
 @keyframes tool-orbit { to { --tool-angle: 360deg; } }
 @keyframes tool-breathe {
